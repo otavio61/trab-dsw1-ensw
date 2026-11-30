@@ -25,7 +25,7 @@
             
             <div class="mb-3 mt-3">
                 <a href="../dashboard/"><button type="button" class="btn btn-secondary">Voltar</button></a>
-                <a href="../../controller/ProfessorController.php?operacao=buscar_materias"><button type="button" class="btn btn-primary">Nova questão</button></a>
+                <a href="../../controller/ProfessorController.php?operacao=buscar_materias_questao"><button type="button" class="btn btn-primary">Nova questão</button></a>
             </div>
 
             <?php if(isset($_SESSION['status_cadastro_alternativa'])): ?>

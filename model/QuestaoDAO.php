@@ -8,8 +8,6 @@
             $this->conexao = Conexao::criarConexao();
         }
 
-
-
         public function obterQuestoes(): array {
             require_once 'VO/Questao.php';
 
@@ -95,13 +93,35 @@
             return $statement->rowCount() != 0;
         }
 
-        public function adicionarQuestionario(): bool {
+        public function adicionarQuestionario($form): bool {
+            $statement = $this->conexao->prepare('INSERT INTO questionario (titulo, materia) VALUES (:titulo, :materia)');
+            $statement->bindParam(':titulo', $form['titulo']);
+            $statement->bindParam(':materia', $form['materia']);
+            $statement->execute();
             
+            if($statement->rowCount() != 0){
+                $idQuestionario = $this->conexao->lastInsertId();
+
+                $statement = $this->conexao->prepare('SELECT * FROM questao WHERE materia = :materia ORDER BY RAND() LIMIT :quantidade');
+                $statement->bindParam(':materia', $form['materia']);
+                $statement->bindParam(':quantidade', $form['quantidadeQuestoes']);
+                $statement->execute();
+                $questoes = $statement->fetchAll();
+
+                foreach($questoes as $q){
+                    $statement = $this->conexao->prepare('INSERT INTO questionario_questao (id_questionario, id_questao) VALUES (:id_questionario, :id_questao)');
+                    $statement->bindParam(':id_questionario', $idQuestionario);
+                    $statement->bindParam(':id_questao', $q['id']);
+                    $statement->execute();
+                }
+            }
         }
+
         public function editarQuestionario(): bool {
             
         }
-        public function removerQuestionario(): bool {
+
+        public function excluirQuestionario(): bool {
             
         }
 
