@@ -95,6 +95,16 @@
             return $statement->rowCount() != 0;
         }
 
+        public function adicionarQuestionario(): bool {
+            
+        }
+        public function editarQuestionario(): bool {
+            
+        }
+        public function removerQuestionario(): bool {
+            
+        }
+
         public function obterMaterias(): array {
             $statement = $this->conexao->prepare('SELECT * FROM materia ORDER BY id DESC');
             $statement->execute();

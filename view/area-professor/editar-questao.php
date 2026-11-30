@@ -67,6 +67,36 @@
 
             <hr>
 
+            <h1>Nova alternativa</h1>
+
+            <form action="../../controller/ProfessorController.php" method="POST">
+                <div class="form-field mb-3">
+                    <label for="descricaoId" class="form-label">Descricao:</label>
+                    <input type="text" class="form-control" name="descricao" id="descricaoId" required>
+                </div>
+
+                <p>Resposta correta:</p>
+
+                <div class="form-field">
+                    <input class="radio" name="respostaCorreta" type="radio" value="1" id="radioLabel" required/>
+                    <label for="radioLabel">Sim</label>
+                </div>
+
+                <div class="form-field">
+                    <input class="radio" name="respostaCorreta" type="radio" value="0" id="radioLabel2" />
+                    <label for="radioLabel2">Não</label>
+                </div>
+
+                <div class="mb-3 mt-3">
+                    <input type="hidden" class="form-control" name="questaoId" value="<?=$_GET['id']?>" id="questaoId" required>
+                    <button type="submit" name="operacao" value="cadastrar_alternativa_questao" class="btn btn-primary">Enviar</button>
+                </div>
+            </form>
+
+            <hr>
+            
+            <h1>Alternativas</h1>
+
             <?php $count = 1; foreach($questao->alternativas as $alternativa): ?>
                 <form action="../../controller/ProfessorController.php" method="POST">
                     <div class="form-field mb-3">
@@ -100,34 +130,6 @@
                     </div>
                 <?php unset($_SESSION["status_edicao_alternativa_{$alternativa['id']}"]); endif; ?> 
             <?php endforeach; ?>
-
-            <hr>
-
-            <h1>Nova alternativa</h1>
-
-            <form action="../../controller/ProfessorController.php" method="POST">
-                <div class="form-field mb-3">
-                    <label for="descricaoId" class="form-label">Descricao:</label>
-                    <input type="text" class="form-control" name="descricao" id="descricaoId" required>
-                </div>
-
-                <p>Resposta correta:</p>
-
-                <div class="form-field">
-                    <input class="radio" name="respostaCorreta" type="radio" value="1" id="radioLabel" required/>
-                    <label for="radioLabel">Sim</label>
-                </div>
-
-                <div class="form-field">
-                    <input class="radio" name="respostaCorreta" type="radio" value="0" id="radioLabel2" />
-                    <label for="radioLabel2">Não</label>
-                </div>
-
-                <div class="mb-3 mt-3">
-                    <input type="hidden" class="form-control" name="questaoId" value="<?=$_GET['id']?>" id="questaoId" required>
-                    <button type="submit" name="operacao" value="cadastrar_alternativa_questao" class="btn btn-primary">Enviar</button>
-                </div>
-            </form>
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>

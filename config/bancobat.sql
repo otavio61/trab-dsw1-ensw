@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 16/11/2026 às 04:41
+-- Tempo de geração: 30/11/2026 às 21:25
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -44,7 +44,15 @@ INSERT INTO `alternativa_questao` (`id`, `id_questao`, `descricao`, `resposta_co
 (3, 1, 'Método de Estrutura de Registros', 0),
 (4, 2, 'Criar consultas SQL', 0),
 (5, 2, 'Representar graficamente entidades e relacionamentos', 1),
-(6, 2, 'Armazenar os dados do banco', 0);
+(6, 2, 'Armazenar os dados do banco', 0),
+(15, 6, 'Garantir que todos os registros de uma tabela sejam únicos.', 0),
+(16, 6, 'Estabelecer um relacionamento entre duas tabelas, referenciando uma chave de outra tabela.', 1),
+(17, 6, 'Criptografar os dados armazenados no banco.', 0),
+(18, 6, 'Impedir que uma tabela tenha valores nulos.', 0),
+(19, 7, 'Ambos verificam se duas variáveis possuem exatamente o mesmo valor e tipo.', 0),
+(20, 7, 'O operador \'==\' verifica apenas o tipo, enquanto \'===\' verifica apenas o valor.', 0),
+(21, 7, 'O operador \'==\' compara os valores, enquanto \'===\' compara os valores e os tipos.', 1),
+(22, 7, 'O operador \'===\' é utilizado exclusivamente para comparar strings.', 0);
 
 -- --------------------------------------------------------
 
@@ -84,7 +92,58 @@ CREATE TABLE `questao` (
 
 INSERT INTO `questao` (`id`, `enunciado`, `valor_questao`, `materia`) VALUES
 (1, 'O que significa a sigla MER?', 1, 1),
-(2, 'Qual é a principal finalidade de um DER?', 1, 1);
+(2, 'Qual é a principal finalidade de um DER?', 1, 1),
+(6, 'Qual é a principal finalidade de uma chave estrangeira (Foreign Key) em um banco de dados relacional?', 1, 1),
+(7, 'Qual é a diferença entre os operadores \'==\' e \'===\' no PHP?', 1, 2);
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `questionario`
+--
+
+CREATE TABLE `questionario` (
+  `id` int(11) NOT NULL,
+  `titulo` varchar(500) NOT NULL,
+  `data_criacao` date NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `questionario_questao`
+--
+
+CREATE TABLE `questionario_questao` (
+  `id` int(11) NOT NULL,
+  `id_questionario` int(11) NOT NULL,
+  `id_questao` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `tentativa_questao`
+--
+
+CREATE TABLE `tentativa_questao` (
+  `id` int(11) NOT NULL,
+  `id_questao` int(11) NOT NULL,
+  `id_tentativa` int(11) NOT NULL,
+  `resposta` tinyint(1) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `tentativa_usuario`
+--
+
+CREATE TABLE `tentativa_usuario` (
+  `id` int(11) NOT NULL,
+  `id_questionario` int(11) NOT NULL,
+  `id_usuario` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -135,6 +194,36 @@ ALTER TABLE `questao`
   ADD KEY `materia` (`materia`);
 
 --
+-- Índices de tabela `questionario`
+--
+ALTER TABLE `questionario`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Índices de tabela `questionario_questao`
+--
+ALTER TABLE `questionario_questao`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_questionario` (`id_questionario`),
+  ADD KEY `id_questao` (`id_questao`);
+
+--
+-- Índices de tabela `tentativa_questao`
+--
+ALTER TABLE `tentativa_questao`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_questao` (`id_questao`),
+  ADD KEY `id_tentativa` (`id_tentativa`);
+
+--
+-- Índices de tabela `tentativa_usuario`
+--
+ALTER TABLE `tentativa_usuario`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_questionario` (`id_questionario`),
+  ADD KEY `id_usuario` (`id_usuario`);
+
+--
 -- Índices de tabela `usuario`
 --
 ALTER TABLE `usuario`
@@ -149,7 +238,7 @@ ALTER TABLE `usuario`
 -- AUTO_INCREMENT de tabela `alternativa_questao`
 --
 ALTER TABLE `alternativa_questao`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT de tabela `materia`
@@ -161,7 +250,7 @@ ALTER TABLE `materia`
 -- AUTO_INCREMENT de tabela `questao`
 --
 ALTER TABLE `questao`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de tabela `usuario`
@@ -184,6 +273,27 @@ ALTER TABLE `alternativa_questao`
 --
 ALTER TABLE `questao`
   ADD CONSTRAINT `questao_ibfk_1` FOREIGN KEY (`materia`) REFERENCES `materia` (`id`) ON DELETE CASCADE;
+
+--
+-- Restrições para tabelas `questionario_questao`
+--
+ALTER TABLE `questionario_questao`
+  ADD CONSTRAINT `questionario_questao_ibfk_1` FOREIGN KEY (`id_questionario`) REFERENCES `questionario` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `questionario_questao_ibfk_2` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`);
+
+--
+-- Restrições para tabelas `tentativa_questao`
+--
+ALTER TABLE `tentativa_questao`
+  ADD CONSTRAINT `tentativa_questao_ibfk_1` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`),
+  ADD CONSTRAINT `tentativa_questao_ibfk_2` FOREIGN KEY (`id_tentativa`) REFERENCES `tentativa_usuario` (`id`) ON DELETE CASCADE;
+
+--
+-- Restrições para tabelas `tentativa_usuario`
+--
+ALTER TABLE `tentativa_usuario`
+  ADD CONSTRAINT `tentativa_usuario_ibfk_1` FOREIGN KEY (`id_questionario`) REFERENCES `questionario` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `tentativa_usuario_ibfk_2` FOREIGN KEY (`id_usuario`) REFERENCES `usuario` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
