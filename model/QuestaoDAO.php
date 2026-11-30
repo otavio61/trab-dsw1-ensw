@@ -8,6 +8,8 @@
             $this->conexao = Conexao::criarConexao();
         }
 
+
+
         public function obterQuestoes(): array {
             require_once 'VO/Questao.php';
 
@@ -35,13 +37,43 @@
             }
             
             return $arrayQuestoes;
-        }
+        }   
 
         public function adicionarQuestao($form): bool {
             $statement = $this->conexao->prepare('INSERT INTO questao (enunciado, valor_questao, materia) VALUES (:enunciado, :valor_questao, :materia)');
             $statement->bindParam(':enunciado', $form['enunciado']);
             $statement->bindParam(':valor_questao', $form['valorQuestao']);
             $statement->bindParam(':materia', $form['materia']);
+            $statement->execute();
+
+            return $statement->rowCount() != 0;
+        }
+
+        public function editarQuestao($form): bool {
+            $statement = $this->conexao->prepare('UPDATE questao SET enunciado = :enunciado, valor_questao = :valor_questao WHERE id = :id');
+            $statement->bindParam(':enunciado', $form['enunciado']);
+            $statement->bindParam(':valor_questao', $form['valorQuestao']);
+            $statement->bindParam(':id', $form['questaoId']);
+            $statement->execute();
+
+            return $statement->rowCount() != 0;
+        }
+
+        public function adicionarAlternativaQuestao($form): bool {
+            $statement = $this->conexao->prepare('INSERT INTO alternativa_questao (id_questao, descricao, resposta_correta) VALUES (:id_questao, :descricao, :resposta_correta)');
+            $statement->bindParam(':id_questao', $form['questaoId']);
+            $statement->bindParam(':descricao', $form['descricao']);
+            $statement->bindParam(':resposta_correta', $form['respostaCorreta']);
+            $statement->execute();
+
+            return $statement->rowCount() != 0;
+        }
+
+        public function editarAlternativaQuestao($form): bool {
+            $statement = $this->conexao->prepare('UPDATE alternativa_questao SET descricao = :descricao, resposta_correta = :resposta_correta WHERE id = :id');
+            $statement->bindParam(':descricao', $form['descricao']);
+            $statement->bindParam(':resposta_correta', $form['respostaCorreta']);
+            $statement->bindParam(':id', $form['alternativaId']);
             $statement->execute();
 
             return $statement->rowCount() != 0;

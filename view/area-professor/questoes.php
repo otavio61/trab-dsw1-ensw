@@ -29,40 +29,38 @@
             </div>
 
             <?php if(isset($_SESSION['questoes'])): $letras = range('A', 'Z'); ?>
-                
-                    <?php foreach($_SESSION['questoes'] as $indice => $questao): ?>
-                
-                        <div class="card mb-3 shadow-sm">
-                            <div class="card-header d-flex justify-content-between align-items-center">
-                                <div>
-                                    <strong>Questão <?=$indice + 1?></strong>
-                                    <span class="text-muted small ms-2"><?=$questao->materia?> - ID: <?=$questao->id?></span>
-                                </div>
-
-                                <span class="badge text-bg-primary"><?=$questao->valor_questao?> ponto</span>
+                <?php foreach($_SESSION['questoes'] as $indice => $questao): ?>
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Questão <?=$indice + 1?></strong>
+                                <span class="text-muted small ms-2"><?=$questao->materia?> - ID: <?=$questao->id?></span>
                             </div>
 
-                            <div class="card-body">
-                                <h5 class="card-title mb-3"><?=$questao->enunciado?></h5>
-
-                                <p class="text-muted small fw-semibold mb-2">Alternativas</p>
-                                
-                                <ul class="list-group">
-                                    <?php foreach($questao->alternativas as $i => $alternativa): ?>
-                                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                                            <?=$letras[$i]?>) <?=$alternativa['descricao']?>
-                                            <?=$alternativa['resposta_correta'] ? '<span class="text-success">✓</span>' : '<span class="text-danger">✕</span>'?>
-                                        </li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div>
-
-                            <div class="card-footer d-flex justify-content-end gap-2">
-                                <a href="editar-questao.php?id=<?=$questao->id?>"><button class="btn btn-outline-primary btn-sm">Editar</button></a>
-                                <a href="#"><button class="btn btn-outline-danger btn-sm">Excluir</button></a>
-                            </div>
+                            <span class="badge text-bg-primary"><?=$questao->valor_questao?> ponto</span>
                         </div>
-                    <?php endforeach; ?>
+
+                        <div class="card-body">
+                            <h5 class="card-title mb-3"><?=$questao->enunciado?></h5>
+
+                            <p class="text-muted small fw-semibold mb-2">Alternativas</p>
+                            
+                            <ul class="list-group">
+                                <?php foreach($questao->alternativas as $i => $alternativa): ?>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <?=$letras[$i]?>) <?=$alternativa['descricao']?>
+                                        <?=$alternativa['resposta_correta'] ? '<span class="text-success">✓</span>' : '<span class="text-danger">✕</span>'?>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+
+                        <div class="card-footer d-flex justify-content-end gap-2">
+                            <a href="editar-questao.php?id=<?=$questao->id?>"><button class="btn btn-outline-primary btn-sm">Editar</button></a>
+                            <a href="../../controller/ProfessorController.php?operacao=excluir_questao&id=<?=$questao->id?>"><button class="btn btn-outline-danger btn-sm">Excluir</button></a>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
             <?php endif; ?>
         </div>
             

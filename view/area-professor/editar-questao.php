@@ -21,15 +21,17 @@
     <body>
         <div class="container align-content-stretch mt-3">
             <h1>Banco BAT</h1>
+
             <?php $questao = $_SESSION['questoes'][array_search($_GET['id'], array_map(fn($q) => $q->id, $_SESSION['questoes']))];?>
+
             <form action="../../controller/ProfessorController.php" method="POST">
                 <div class="form-field mb-3">
-                    <label for="enunciadoId" class="form-label">Enunciado</label>
+                    <label for="enunciadoId" class="form-label">Enunciado:</label>
                     <input type="text" class="form-control" name="enunciado" value="<?=$questao->enunciado?>" id="enunciadoId" required>
                 </div>
 
                 <div class="form-field mb-3">
-                    <label for="valorQuestaoId" class="form-label">Valor da questão</label>
+                    <label for="valorQuestaoId" class="form-label">Valor da questão:</label>
                     <input type="number" step="1" min="1" class="form-control" name="valorQuestao" value="<?=$questao->valor_questao?>" id="valorQuestaoId" required>
                 </div>
 
@@ -39,42 +41,88 @@
                 </div>
 
                 <div class="mb-3 mt-3">
-                    <input type="hidden" class="form-control" name="id" value="<?=$questao->id?>" id="questaoId" disabled required>
+                    <input type="hidden" class="form-control" name="questaoId" value="<?=$questao->id?>" id="questaoId" required>
                     <button type="submit" name="operacao" value="editar_questao" class="btn btn-primary">Editar</button>
                     <a href="questoes.php"><button type="button" class="btn btn-secondary">Voltar</button></a>
                 </div>
             </form>
 
+            <?php if(isset($_SESSION['status_edicao'])): ?>
+                <div class="form-field mb-3">
+                    <p><?= $_SESSION['status_edicao'] ? '<i style="color: green">Questão alterada com sucesso!</i>' : '<i style="color: red">Falha ao alterar a questão</i>'?></p>
+                </div>
+            <?php unset($_SESSION['status_edicao']); endif; ?>
+
             <hr>
 
-            <?php foreach($questao->alternativas as $alternativa): ?>
+            <?php $count = 1; foreach($questao->alternativas as $alternativa): ?>
                 <form action="../../controller/ProfessorController.php" method="POST">
                     <div class="form-field mb-3">
-                        <label for="descricaoId" class="form-label">Descrição:</label>
+                        <label for="descricaoId" class="form-label">Alternativa <?=$count++?>:</label>
                         <input type="text" class="form-control" name="descricao" value="<?=$alternativa['descricao']?>" id="descricaoId" required>
                     </div>
 
                     <p>Resposta correta:</p>
 
                     <div class="form-field">
-                        <input class="radio" name="tipoUsuario" type="radio" value="1" id="radioLabel" <?=$alternativa['resposta_correta'] == 1 ?: 'checked'?> required/>
+                        <input class="radio" name="respostaCorreta" type="radio" value="1" id="radioLabel" <?=$alternativa['resposta_correta'] != 1 ?: 'checked'?> required/>
                         <label for="radioLabel">Sim</label>
                     </div>
 
                     <div class="form-field">
-                        <input class="radio" name="tipoUsuario" type="radio" value="0" <?=$alternativa['resposta_correta'] == 0 ?: 'checked'?> id="radioLabel2" />
+                        <input class="radio" name="respostaCorreta" type="radio" value="0" <?=$alternativa['resposta_correta'] != 0 ?: 'checked'?> id="radioLabel2" />
                         <label for="radioLabel2">Não</label>
                     </div>
 
                     <div class="mb-3 mt-3">
-                        <input type="hidden" class="form-control" name="id" value="<?=$alternativa['id']?>" id="alternativaId" disabled required>
+                        <input type="hidden" class="form-control" name="questaoId" value="<?=$questao->id?>" id="questaoId" required>
+                        <input type="hidden" class="form-control" name="alternativaId" value="<?=$alternativa['id']?>" id="alternativaId" required>
                         <button type="submit" name="operacao" value="editar_alternativa_questao" class="btn btn-primary">Editar</button>
                         <a href="#"><button class="btn btn-outline-danger">Excluir</button></a>
                     </div>
                 </form>
+                
+                <?php if(isset($_SESSION["status_edicao_alternativa_{$alternativa['id']}"])): ?>
+                    <div class="form-field mb-3">
+                        <p><?= $_SESSION["status_edicao_alternativa_{$alternativa['id']}"] ? '<i style="color: green">Alternativa alterada com sucesso!</i>' : '<i style="color: red">Falha ao alterar a alternativa</i>'?></p>
+                    </div>
+                <?php unset($_SESSION["status_edicao_alternativa_{$alternativa['id']}"]); endif; ?> 
             <?php endforeach; ?>
 
+            <hr>
 
+            <h1>Nova alternativa</h1>
+
+            <form action="../../controller/ProfessorController.php" method="POST">
+                <div class="form-field mb-3">
+                    <label for="descricaoId" class="form-label">Descricao:</label>
+                    <input type="text" class="form-control" name="descricao" id="descricaoId" required>
+                </div>
+
+                <p>Resposta correta:</p>
+
+                <div class="form-field">
+                    <input class="radio" name="respostaCorreta" type="radio" value="1" id="radioLabel" required/>
+                    <label for="radioLabel">Sim</label>
+                </div>
+
+                <div class="form-field">
+                    <input class="radio" name="respostaCorreta" type="radio" value="0" id="radioLabel2" />
+                    <label for="radioLabel2">Não</label>
+                </div>
+
+                <div class="mb-3 mt-3">
+                    <input type="hidden" class="form-control" name="questaoId" value="<?=$_GET['id']?>" id="questaoId" required>
+                    <button type="submit" name="operacao" value="cadastrar_alternativa_questao" class="btn btn-primary">Enviar</button>
+                    <a href="questoes.php"><button type="button" class="btn btn-secondary">Voltar</button></a>
+                </div>
+            </form>
+
+            <?php if(isset($_SESSION['status_cadastro_alternativa'])): ?>
+                <div class="form-field mb-3">
+                    <p><?= $_SESSION['status_cadastro_alternativa'] ? '<i style="color: green">Alternativa criada com sucesso!</i>' : '<i style="color: red">Falha ao criar nova alternativa</i>'?></p>
+                </div>
+            <?php unset($_SESSION['status_cadastro_alternativa']); endif; ?>
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>

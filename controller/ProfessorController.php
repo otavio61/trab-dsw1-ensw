@@ -18,8 +18,28 @@
         case 'cadastrar_questao':
             $professorController->adicionarQuestao();
         break;        
+        
+        case 'editar_questao':
+            $professorController->editarQuestao();
+        break;
+            
+        case 'excluir_questao':
+            $professorController->excluirQuestao();
+        break;
 
-        default:
+        case 'cadastrar_alternativa_questao':
+            $professorController->adicionarAlternativaQuestao();
+        break;
+
+        case 'editar_alternativa_questao':
+            $professorController->editarAlternativaQuestao();
+        break;
+
+        case 'excluir_alternativa_questao':
+            $professorController->excluirAlternativaQuestao();
+        break;
+
+        default:    
             header('Location: ../');
             exit;
     }
@@ -63,5 +83,61 @@
             $_SESSION['status_cadastro'] = $questoesDAO->adicionarQuestao($form);
 
             ProfessorController::obterQuestoes();
+        }
+
+        public function editarQuestao(){
+            require_once '../model/QuestaoDAO.php';
+
+            session_start();
+
+            $form = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+
+            $questoesDAO = new QuestaoDAO();
+
+            $_SESSION['status_edicao'] = $questoesDAO->editarQuestao($form);
+
+            $_SESSION['questoes'] = $questoesDAO->obterQuestoes();
+
+            header("Location: ../view/area-professor/editar-questao.php?id={$form['questaoId']}");
+        }
+
+        public function excluirQuestao(){
+
+        }
+
+        public function adicionarAlternativaQuestao(){
+            require_once '../model/QuestaoDAO.php';
+
+            session_start();
+
+            $form = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+
+            $questoesDAO = new QuestaoDAO();
+
+            $_SESSION['status_cadastro_alternativa'] = $questoesDAO->adicionarAlternativaQuestao($form);
+
+            $_SESSION['questoes'] = $questoesDAO->obterQuestoes();
+
+            header("Location: ../view/area-professor/editar-questao.php?id={$form['questaoId']}");
+        }
+
+        public function editarAlternativaQuestao(){
+            require_once '../model/QuestaoDAO.php';
+
+            session_start();
+
+            $form = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+
+            $questoesDAO = new QuestaoDAO();
+
+            $_SESSION["status_edicao_alternativa_{$form['alternativaId']}"] = $questoesDAO->editarAlternativaQuestao($form);
+
+            $_SESSION['questoes'] = $questoesDAO->obterQuestoes();
+
+            header("Location: ../view/area-professor/editar-questao.php?id={$form['questaoId']}");
+        }
+
+        public function excluirAlternativaQuestao(){
+
         }
     }
