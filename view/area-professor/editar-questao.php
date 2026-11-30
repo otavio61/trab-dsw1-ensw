@@ -53,6 +53,18 @@
                 </div>
             <?php unset($_SESSION['status_edicao']); endif; ?>
 
+            <?php if(isset($_SESSION['status_exclusao_alternativa'])): ?>
+                <div class="form-field mb-3">
+                    <p><?= $_SESSION['status_exclusao_alternativa'] ? '<i style="color: green">Alternativa excluida com sucesso!</i>' : '<i style="color: red">Falha ao excluir a alternativa</i>'?></p>
+                </div>
+            <?php unset($_SESSION['status_exclusao_alternativa']); endif; ?>
+
+            <?php if(isset($_SESSION['status_cadastro_alternativa'])): ?>
+                <div class="form-field mb-3">
+                    <p><?= $_SESSION['status_cadastro_alternativa'] ? '<i style="color: green">Alternativa criada com sucesso!</i>' : '<i style="color: red">Falha ao criar nova alternativa</i>'?></p>
+                </div>
+            <?php unset($_SESSION['status_cadastro_alternativa']); endif; ?>
+
             <hr>
 
             <?php $count = 1; foreach($questao->alternativas as $alternativa): ?>
@@ -78,7 +90,7 @@
                         <input type="hidden" class="form-control" name="questaoId" value="<?=$questao->id?>" id="questaoId" required>
                         <input type="hidden" class="form-control" name="alternativaId" value="<?=$alternativa['id']?>" id="alternativaId" required>
                         <button type="submit" name="operacao" value="editar_alternativa_questao" class="btn btn-primary">Editar</button>
-                        <a href="#"><button class="btn btn-outline-danger">Excluir</button></a>
+                        <a href="../../controller/ProfessorController.php?operacao=excluir_alternativa_questao&alternativaId=<?=$alternativa['id']?>&questaoId=<?=$questao->id?>"><button type="button" class="btn btn-danger">Excluir</button></a>
                     </div>
                 </form>
                 
@@ -114,15 +126,8 @@
                 <div class="mb-3 mt-3">
                     <input type="hidden" class="form-control" name="questaoId" value="<?=$_GET['id']?>" id="questaoId" required>
                     <button type="submit" name="operacao" value="cadastrar_alternativa_questao" class="btn btn-primary">Enviar</button>
-                    <a href="questoes.php"><button type="button" class="btn btn-secondary">Voltar</button></a>
                 </div>
             </form>
-
-            <?php if(isset($_SESSION['status_cadastro_alternativa'])): ?>
-                <div class="form-field mb-3">
-                    <p><?= $_SESSION['status_cadastro_alternativa'] ? '<i style="color: green">Alternativa criada com sucesso!</i>' : '<i style="color: red">Falha ao criar nova alternativa</i>'?></p>
-                </div>
-            <?php unset($_SESSION['status_cadastro_alternativa']); endif; ?>
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>

@@ -3,7 +3,7 @@
 
     session_start(); 
 
-    if(!isset($_SESSION['id']) || $_SESSION['tipo_usuario'] != 1 || empty($_SESSION['questoes'])) {
+    if(!isset($_SESSION['id']) || $_SESSION['tipo_usuario'] != 1) {
         header("Location: ../../");
         exit;
     }
@@ -28,7 +28,13 @@
                 <a href="../../controller/ProfessorController.php?operacao=buscar_materias"><button type="button" class="btn btn-primary">Nova questão</button></a>
             </div>
 
-            <?php if(isset($_SESSION['questoes'])): $letras = range('A', 'Z'); ?>
+            <?php if(isset($_SESSION['status_cadastro_alternativa'])): ?>
+                <div class="form-field mb-3">
+                    <p><?= $_SESSION['status_cadastro_alternativa'] ? '<i style="color: green">Questão alterada com sucesso!</i>' : '<i style="color: red">Falha ao alterar a questão</i>'?></p>
+                </div>
+            <?php unset($_SESSION['status_cadastro_alternativa']); endif; ?>
+
+            <?php if(!empty($_SESSION['questoes'])): $letras = range('A', 'Z'); ?>
                 <?php foreach($_SESSION['questoes'] as $indice => $questao): ?>
                     <div class="card mb-3 shadow-sm">
                         <div class="card-header d-flex justify-content-between align-items-center">
@@ -57,7 +63,7 @@
 
                         <div class="card-footer d-flex justify-content-end gap-2">
                             <a href="editar-questao.php?id=<?=$questao->id?>"><button class="btn btn-outline-primary btn-sm">Editar</button></a>
-                            <a href="../../controller/ProfessorController.php?operacao=excluir_questao&id=<?=$questao->id?>"><button class="btn btn-outline-danger btn-sm">Excluir</button></a>
+                            <a href="../../controller/ProfessorController.php?operacao=excluir_questao&questaoId=<?=$questao->id?>"><button class="btn btn-outline-danger btn-sm">Excluir</button></a>
                         </div>
                     </div>
                 <?php endforeach; ?>

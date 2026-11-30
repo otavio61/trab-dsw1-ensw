@@ -59,6 +59,14 @@
             return $statement->rowCount() != 0;
         }
 
+        public function excluirQuestao($questaoId): bool {
+            $statement = $this->conexao->prepare('DELETE FROM questao WHERE id = :id');
+            $statement->bindParam(':id', $questaoId);
+            $statement->execute();
+
+            return $statement->rowCount() != 0; 
+        }
+
         public function adicionarAlternativaQuestao($form): bool {
             $statement = $this->conexao->prepare('INSERT INTO alternativa_questao (id_questao, descricao, resposta_correta) VALUES (:id_questao, :descricao, :resposta_correta)');
             $statement->bindParam(':id_questao', $form['questaoId']);
@@ -74,6 +82,14 @@
             $statement->bindParam(':descricao', $form['descricao']);
             $statement->bindParam(':resposta_correta', $form['respostaCorreta']);
             $statement->bindParam(':id', $form['alternativaId']);
+            $statement->execute();
+
+            return $statement->rowCount() != 0;
+        }
+
+        public function excluirAlternativaQuestao($alternativaId): bool {
+            $statement = $this->conexao->prepare('DELETE FROM alternativa_questao WHERE id = :id');
+            $statement->bindParam(':id', $alternativaId);
             $statement->execute();
 
             return $statement->rowCount() != 0;

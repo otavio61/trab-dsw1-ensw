@@ -177,13 +177,13 @@ ALTER TABLE `usuario`
 -- Restrições para tabelas `alternativa_questao`
 --
 ALTER TABLE `alternativa_questao`
-  ADD CONSTRAINT `alternativa_questao_ibfk_1` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`);
+  ADD CONSTRAINT `alternativa_questao_ibfk_1` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`) ON DELETE CASCADE;
 
 --
 -- Restrições para tabelas `questao`
 --
 ALTER TABLE `questao`
-  ADD CONSTRAINT `questao_ibfk_1` FOREIGN KEY (`materia`) REFERENCES `materia` (`id`);
+  ADD CONSTRAINT `questao_ibfk_1` FOREIGN KEY (`materia`) REFERENCES `materia` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

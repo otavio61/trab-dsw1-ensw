@@ -47,7 +47,6 @@
     class ProfessorController{
         public function obterQuestoes(){
             require_once '../model/QuestaoDAO.php';
-            require_once '../model/VO/Questao.php';
 
             session_start();
 
@@ -60,7 +59,6 @@
 
         public function obterMateriasQuestao(){
             require_once '../model/QuestaoDAO.php';
-            require_once '../model/VO/Questao.php';
 
             session_start();
 
@@ -102,7 +100,17 @@
         }
 
         public function excluirQuestao(){
+            require_once '../model/QuestaoDAO.php';
 
+            session_start();
+
+            $questaoId = filter_input(INPUT_GET, 'questaoId', FILTER_SANITIZE_NUMBER_INT);
+
+            $questoesDAO = new QuestaoDAO();
+
+            $_SESSION['status_cadastro_alternativa'] = $questoesDAO->excluirQuestao($questaoId);
+
+            ProfessorController::obterQuestoes();
         }
 
         public function adicionarAlternativaQuestao(){
@@ -138,6 +146,19 @@
         }
 
         public function excluirAlternativaQuestao(){
+            require_once '../model/QuestaoDAO.php';
 
+            session_start();
+
+            $alternativaId = filter_input(INPUT_GET, 'alternativaId', FILTER_SANITIZE_NUMBER_INT);
+            $questaoId = filter_input(INPUT_GET, 'questaoId', FILTER_SANITIZE_NUMBER_INT);
+
+            $questoesDAO = new QuestaoDAO();
+            
+            $_SESSION['status_exclusao_alternativa'] = $questoesDAO->excluirAlternativaQuestao($alternativaId);
+
+            $_SESSION['questoes'] = $questoesDAO->obterQuestoes();
+
+            header("Location: ../view/area-professor/editar-questao.php?id=$questaoId");
         }
     }
