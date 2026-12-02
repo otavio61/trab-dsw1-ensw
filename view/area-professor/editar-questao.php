@@ -1,5 +1,6 @@
 <?php 
     require_once '../../model/VO/Questao.php';
+    require_once '../../model/VO/Alternativa.php';
 
     session_start(); 
 
@@ -22,7 +23,7 @@
         <div class="container align-content-stretch mt-3">
             <h1>Banco BAT</h1>
 
-            <?php $questao = $_SESSION['questoes'][array_search($_GET['id'], array_map(fn($q) => $q->id, $_SESSION['questoes']))];?>
+            <?php $questao = $_SESSION['questoes'][array_search($_GET['id'], array_map(fn(Questao $q) => $q->getId(), $_SESSION['questoes']))];?>
 
             <form action="../../controller/ProfessorController.php" method="POST">
                 <div class="form-field mb-3">
@@ -88,7 +89,7 @@
                 </div>
 
                 <div class="mb-3 mt-3">
-                    <input type="hidden" class="form-control" name="questaoId" value="<?=$_GET['id']?>" id="questaoId" required>
+                    <input type="hidden" class="form-control" name="questaoId" value="<?=$questao->getId()?>" id="questaoId" required>
                     <button type="submit" name="operacao" value="cadastrar_alternativa_questao" class="btn btn-primary">Enviar</button>
                 </div>
             </form>
@@ -96,23 +97,23 @@
             <hr>
             
             <h1>Alternativas</h1>
-
+                <?php var_dump($questao);?>
             <?php foreach($questao->getAlternativas() as $indice => $alternativa): ?>
                 <form action="../../controller/ProfessorController.php" method="POST">
                     <div class="form-field mb-3">
-                        <label for="descricaoId" class="form-label">Alternativa <?=$indice++?>:</label>
+                        <label for="descricaoId" class="form-label">Alternativa <?=$indice + 1?>:</label>
                         <input type="text" class="form-control" name="descricao" value="<?=$alternativa->getDescricao()?>" id="descricaoId" required>
                     </div>
 
                     <p>Resposta correta:</p>
 
                     <div class="form-field">
-                        <input class="radio" name="respostaCorreta" type="radio" value="1" id="radioLabel" <?=!$alternativa->isRespostaCorreta() ?: 'checked'?> required/>
+                        <input class="radio" name="respostaCorreta" type="radio" value="1" id="radioLabel" <?=$alternativa->isRespostaCorreta() ? 'checked' : ''?> required/>
                         <label for="radioLabel">Sim</label>
                     </div>
 
                     <div class="form-field">
-                        <input class="radio" name="respostaCorreta" type="radio" value="0" <?=!$alternativa->isRespostaCorreta() ?: 'checked'?> id="radioLabel2" />
+                        <input class="radio" name="respostaCorreta" type="radio" value="0" <?=!$alternativa->isRespostaCorreta() ? 'checked' : ''?> id="radioLabel2" />
                         <label for="radioLabel2">Não</label>
                     </div>
 
@@ -120,7 +121,7 @@
                         <input type="hidden" class="form-control" name="questaoId" value="<?=$questao->getId()?>" id="questaoId" required>
                         <input type="hidden" class="form-control" name="alternativaId" value="<?=$alternativa->getId()?>" id="alternativaId" required>
                         <button type="submit" name="operacao" value="editar_alternativa_questao" class="btn btn-primary">Editar</button>
-                        <a href="../../controller/ProfessorController.php?operacao=excluir_alternativa_questao&alternativaId=<?=$alternativa->getId()?>&questaoId=<?=$questao->id?>"><button type="button" class="btn btn-danger">Excluir</button></a>
+                        <a href="../../controller/ProfessorController.php?operacao=excluir_alternativa_questao&alternativaId=<?=$alternativa->getId()?>&questaoId=<?=$questao->getId()?>"><button type="button" class="btn btn-danger">Excluir</button></a>
                     </div>
                 </form>
                 
