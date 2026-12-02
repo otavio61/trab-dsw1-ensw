@@ -3,7 +3,7 @@
 
     session_start(); 
 
-    if(!isset($_SESSION['id']) && $_SESSION['tipo_usuario'] != 1) {
+    if(!isset($_SESSION['id']) || $_SESSION['tipo_usuario'] != 1 || !isset($_SESSION['questionarios'])) {
         header("Location: ../../");
         exit;
     }

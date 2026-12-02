@@ -24,8 +24,12 @@
                 $professorController->excluirAlternativaQuestao();
             break;
 
-            case 'buscar_questionarios':
+            case 'buscar_questionarios_edicao':
                 $professorController->obterQuestionarios();
+            break;
+
+            case 'buscar_questionarios_listagem':
+                $professorController->obterQuestionariosListagem();
             break;
 
             case 'excluir_questionario':
@@ -71,65 +75,6 @@
         }
     }else{
         header('Location: ../');
-    }
-
-
-    switch($operacao){
-        case 'obter_questoes':
-            $professorController->obterQuestoes();
-        break;
-
-        case 'buscar_materias_questao':
-            $professorController->obterMateriasQuestao();
-        break;
-
-        case 'buscar_materias_questionario':
-            $professorController->obterMateriasQuestionario();
-        break;
-
-        case 'cadastrar_questao':
-            $professorController->adicionarQuestao();
-        break;        
-        
-        case 'editar_questao':
-            $professorController->editarQuestao();
-        break;
-            
-        case 'excluir_questao':
-            $professorController->excluirQuestao();
-        break;
-
-        case 'cadastrar_alternativa_questao':
-            $professorController->adicionarAlternativaQuestao();
-        break;
-
-        case 'editar_alternativa_questao':
-            $professorController->editarAlternativaQuestao();
-        break;
-
-        case 'excluir_alternativa_questao':
-            $professorController->excluirAlternativaQuestao();
-        break;
-
-        case 'buscar_questionarios':
-            $professorController->obterQuestionarios();
-        break;
-
-        case 'cadastrar_questionario':
-            $professorController->adicionarQuestionario();
-        break;
-
-        case 'editar_questionario':
-
-        break;
-
-        case 'excluir_questionario':
-            $professorController->excluirQuestionario();
-        break;
-
-        default:    
-            header('Location: ../');
-            exit;
     }
 
     class ProfessorController{
@@ -272,6 +217,18 @@
             $_SESSION['questionarios'] = $questionarioDAO->obterQuestionarios();
 
             header("Location: ../view/area-professor/questionarios.php");   
+        }
+
+        public function obterQuestionariosListagem(){
+            require_once '../model/QuestionarioDAO.php';
+
+            session_start();
+
+            $questionarioDAO = new QuestionarioDAO();
+
+            $_SESSION['questionarios'] = $questionarioDAO->obterQuestionarios();
+
+            header("Location: ../view/dashboard/lista-questionarios.php");   
         }
 
         public function adicionarQuestionario(){

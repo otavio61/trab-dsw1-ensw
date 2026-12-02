@@ -5,6 +5,7 @@
         private string $materia;
         private string $data_criacao;
         private int $pontuacao;
+        private array $questoes = [];
 
         public function getId(): int {
             return $this->id;
@@ -24,5 +25,13 @@
 
         public function getPontuacao(): int {
             return $this->pontuacao;
+        }
+
+        public function getQuestoes(): array {
+            return $this->questoes;
+        }
+
+        public function setQuestoes(array $questoes){
+            $this->questoes = $questoes;
         }
     }

@@ -10,6 +10,7 @@
 
         public function obterQuestionarios(): array {
             require_once 'VO/Questionario.php';
+            require_once 'VO/Questao.php';
 
             $statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao, SUM(qst.valor_questao) AS pontuacao FROM questionario q 
                 INNER JOIN materia m ON q.materia = m.id 
@@ -22,7 +23,18 @@
             //$statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao FROM questionario q INNER JOIN materia m ON q.materia = m.id ORDER BY q.data_criacao DESC');
             $statement->execute();
 
-            return $statement->fetchAll(PDO::FETCH_CLASS, Questionario::class);
+            $arrayQuestionarios = $statement->fetchAll(PDO::FETCH_CLASS, Questionario::class);
+
+            foreach($arrayQuestionarios as $questionario){
+                $statement = $this->conexao->prepare('SELECT q.* FROM questao q INNER JOIN questionario_questao qq ON qq.id_questao = q.id WHERE qq.id_questionario = :id');
+                $statement->bindValue(':id', $questionario->getId(), PDO::PARAM_INT);
+                $statement->execute();
+                $questoes = $statement->fetchAll(PDO::FETCH_CLASS, Questao::class);
+                
+                $questionario->setQuestoes($questoes);
+            }
+
+            return $arrayQuestionarios;
         }
 
         public function adicionarQuestionario($form): bool {
