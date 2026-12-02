@@ -25,7 +25,7 @@
             
             <div class="mb-3 mt-3">
                 <a href="../dashboard/"><button type="button" class="btn btn-secondary">Voltar</button></a>
-                <a href="../../controller/ProfessorController.php?operacao=buscar_questionarios"><button type="button" class="btn btn-primary">Novo questionário</button></a>
+                <a href="../../controller/ProfessorController.php?operacao=buscar_materias_questionario"><button type="button" class="btn btn-primary">Novo questionário</button></a>
             </div>
 
             <?php if(isset($_SESSION['status_cadastro_questionario'])): ?>
@@ -49,7 +49,7 @@
                                 <span class="text-muted small ms-2"><?=$questionario->getMateria()?> - ID: <?=$questionario->getId()?></span>
                             </div>
 
-                            <span class="badge text-bg-primary"><?=$questao->getValorQuestao()?> ponto</span>
+                            <span class="badge text-bg-primary"><?=$questionario->getPontuacao()?> pontos</span>
                         </div>
 
                         <div class="card-body">

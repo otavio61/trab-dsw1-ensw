@@ -11,9 +11,15 @@
         public function obterQuestionarios(): array {
             require_once 'VO/Questionario.php';
 
-            $statement = $this->conexao->prepare('SELECT * FROM questionario ORDER BY data_criacao DESC');
-            $statement->bindParam(':titulo', $form['titulo']);
-            $statement->bindParam(':materia', $form['materia']);
+            $statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao, SUM(qst.valor_questao) AS pontuacao 
+                FROM questionario q 
+                INNER JOIN materia m ON q.materia = m.id 
+                INNER JOIN questionario_questao qq ON qq.id_questionario = q.id 
+                INNER JOIN questao qst ON qq.id_questao = qst.id
+                ORDER BY q.data_criacao DESC;'
+            );
+            
+            //$statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao FROM questionario q INNER JOIN materia m ON q.materia = m.id ORDER BY q.data_criacao DESC');
             $statement->execute();
 
             return $statement->fetchAll(PDO::FETCH_CLASS, Questionario::class);
@@ -49,8 +55,13 @@
             return true;
         }
 
-        public function editarQuestionario(): bool {
-            
+        public function editarQuestionario($form): bool {
+            $statement = $this->conexao->prepare('UPDATE questionario SET titulo = :titulo WHERE id = :id');
+            $statement->bindParam(':titulo', $form['titulo']);
+            $statement->bindParam(':id', $form['questionarioId']);
+            $statement->execute();
+
+            return $statement->rowCount() != 0;
         }
 
         public function excluirQuestionario($idQuestionario): bool {

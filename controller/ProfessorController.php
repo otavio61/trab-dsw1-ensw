@@ -136,11 +136,11 @@
 
             session_start();
 
-            $questaoId = filter_input(INPUT_GET, 'questaoId', FILTER_SANITIZE_NUMBER_INT);
+            $idQuestao = filter_input(INPUT_GET, 'idQuestao', FILTER_SANITIZE_NUMBER_INT);
 
             $questoesDAO = new QuestaoDAO();
 
-            $_SESSION['status_exclusao_questao'] = $questoesDAO->excluirQuestao($questaoId);
+            $_SESSION['status_exclusao_questao'] = $questoesDAO->excluirQuestao($idQuestao);
 
             ProfessorController::obterQuestoes();
         }
@@ -225,9 +225,11 @@
 
             session_start();
 
+            $form = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+
             $questionarioDAO = new QuestionarioDAO();
 
-            $_SESSION['status_edicao_questionario'] = $questionarioDAO->editarQuestionario();
+            $_SESSION['status_edicao_questionario'] = $questionarioDAO->editarQuestionario($form);
         }
 
         public function excluirQuestionario(){
@@ -235,8 +237,12 @@
 
             session_start();
             
+            $idQuestionario = filter_input(INPUT_GET, 'idQuestionario', FILTER_SANITIZE_NUMBER_INT);
+
             $questionarioDAO = new QuestionarioDAO();
 
-            $_SESSION['status_exclusao_questionario'] = $questionarioDAO->excluirQuestionario();
+            $_SESSION['status_exclusao_questionario'] = $questionarioDAO->excluirQuestionario($idQuestionario);
+
+            header("Location: ../view/area-professor/questoes.php");
         }
     }
