@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 30/11/2026 às 21:25
+-- Tempo de geração: 02/12/2026 às 05:39
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -52,7 +52,19 @@ INSERT INTO `alternativa_questao` (`id`, `id_questao`, `descricao`, `resposta_co
 (19, 7, 'Ambos verificam se duas variáveis possuem exatamente o mesmo valor e tipo.', 0),
 (20, 7, 'O operador \'==\' verifica apenas o tipo, enquanto \'===\' verifica apenas o valor.', 0),
 (21, 7, 'O operador \'==\' compara os valores, enquanto \'===\' compara os valores e os tipos.', 1),
-(22, 7, 'O operador \'===\' é utilizado exclusivamente para comparar strings.', 0);
+(22, 7, 'O operador \'===\' é utilizado exclusivamente para comparar strings.', 0),
+(23, 8, 'Permitir valores duplicados em uma tabela.', 0),
+(24, 8, 'Identificar exclusivamente cada registro de uma tabela.', 1),
+(25, 8, 'Armazenar apenas valores numéricos.', 0),
+(26, 8, 'Estabelecer uma conexão com qualquer banco de dados.', 0),
+(27, 9, 'Ordenar os resultados de uma consulta.', 0),
+(28, 9, 'Filtrar registros de acordo com uma condição.', 1),
+(29, 9, 'Criar uma nova tabela.', 0),
+(30, 9, 'Excluir todas as colunas de uma tabela.', 0),
+(31, 10, 'Não possui chaves estrangeiras.', 0),
+(32, 10, 'Todos os atributos possuem valores atômicos.', 1),
+(33, 10, 'Não permite valores nulos.', 0),
+(34, 10, 'Possui obrigatoriamente apenas duas colunas.', 0);
 
 -- --------------------------------------------------------
 
@@ -94,7 +106,10 @@ INSERT INTO `questao` (`id`, `enunciado`, `valor_questao`, `materia`) VALUES
 (1, 'O que significa a sigla MER?', 1, 1),
 (2, 'Qual é a principal finalidade de um DER?', 1, 1),
 (6, 'Qual é a principal finalidade de uma chave estrangeira (Foreign Key) em um banco de dados relacional?', 1, 1),
-(7, 'Qual é a diferença entre os operadores \'==\' e \'===\' no PHP?', 1, 2);
+(7, 'Qual é a diferença entre os operadores \'==\' e \'===\' no PHP?', 1, 2),
+(8, 'Qual é a principal finalidade de uma chave primária (PRIMARY KEY)?', 2, 1),
+(9, 'Qual é a finalidade da cláusula WHERE?', 3, 1),
+(10, 'Qual é a principal característica de uma tabela que está na primeira forma normal (1FN)?', 2, 1);
 
 -- --------------------------------------------------------
 
@@ -105,8 +120,16 @@ INSERT INTO `questao` (`id`, `enunciado`, `valor_questao`, `materia`) VALUES
 CREATE TABLE `questionario` (
   `id` int(11) NOT NULL,
   `titulo` varchar(500) NOT NULL,
+  `materia` int(11) NOT NULL,
   `data_criacao` date NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `questionario`
+--
+
+INSERT INTO `questionario` (`id`, `titulo`, `materia`, `data_criacao`) VALUES
+(3, 'Questionário básico de banco de dados', 1, '2026-12-01');
 
 -- --------------------------------------------------------
 
@@ -119,6 +142,18 @@ CREATE TABLE `questionario_questao` (
   `id_questionario` int(11) NOT NULL,
   `id_questao` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `questionario_questao`
+--
+
+INSERT INTO `questionario_questao` (`id`, `id_questionario`, `id_questao`) VALUES
+(4, 3, 1),
+(5, 3, 6),
+(6, 3, 8),
+(7, 3, 9),
+(8, 3, 10),
+(9, 3, 2);
 
 -- --------------------------------------------------------
 
@@ -197,7 +232,8 @@ ALTER TABLE `questao`
 -- Índices de tabela `questionario`
 --
 ALTER TABLE `questionario`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_questionario_materia` (`materia`);
 
 --
 -- Índices de tabela `questionario_questao`
@@ -238,7 +274,7 @@ ALTER TABLE `usuario`
 -- AUTO_INCREMENT de tabela `alternativa_questao`
 --
 ALTER TABLE `alternativa_questao`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT de tabela `materia`
@@ -250,7 +286,31 @@ ALTER TABLE `materia`
 -- AUTO_INCREMENT de tabela `questao`
 --
 ALTER TABLE `questao`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT de tabela `questionario`
+--
+ALTER TABLE `questionario`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT de tabela `questionario_questao`
+--
+ALTER TABLE `questionario_questao`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- AUTO_INCREMENT de tabela `tentativa_questao`
+--
+ALTER TABLE `tentativa_questao`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de tabela `tentativa_usuario`
+--
+ALTER TABLE `tentativa_usuario`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de tabela `usuario`
@@ -273,6 +333,12 @@ ALTER TABLE `alternativa_questao`
 --
 ALTER TABLE `questao`
   ADD CONSTRAINT `questao_ibfk_1` FOREIGN KEY (`materia`) REFERENCES `materia` (`id`) ON DELETE CASCADE;
+
+--
+-- Restrições para tabelas `questionario`
+--
+ALTER TABLE `questionario`
+  ADD CONSTRAINT `fk_questionario_materia` FOREIGN KEY (`materia`) REFERENCES `materia` (`id`);
 
 --
 -- Restrições para tabelas `questionario_questao`
