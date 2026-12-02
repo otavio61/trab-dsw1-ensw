@@ -2,6 +2,7 @@
     if($_SERVER['REQUEST_METHOD'] === 'GET'){
         $operacao = $_GET['operacao'];
         $professorController = new ProfessorController();
+        
         switch($operacao){
             case 'obter_questoes':
                 $professorController->obterQuestoes();
@@ -39,6 +40,7 @@
     }else if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         $operacao = $_POST['operacao'];
         $professorController = new ProfessorController();
+
         switch($operacao){
             case 'cadastrar_questao':
                 $professorController->adicionarQuestao();
