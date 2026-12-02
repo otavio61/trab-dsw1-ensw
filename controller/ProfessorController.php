@@ -56,7 +56,7 @@
         break;
 
         case 'excluir_questionario':
-
+            $professorController->excluirQuestionario();
         break;
 
         default:    
@@ -217,7 +217,7 @@
 
             $_SESSION['status_cadastro_questionario'] = $questionarioDAO->adicionarQuestionario($form);
 
-            header("Location: ../view/area-professor/novo-questionario.php");
+            ProfessorController::obterQuestionarios();
         }
         
         public function editarQuestionario(){
@@ -243,6 +243,6 @@
 
             $_SESSION['status_exclusao_questionario'] = $questionarioDAO->excluirQuestionario($idQuestionario);
 
-            header("Location: ../view/area-professor/questoes.php");
+            ProfessorController::obterQuestionarios();
         }
     }

@@ -11,11 +11,11 @@
         public function obterQuestionarios(): array {
             require_once 'VO/Questionario.php';
 
-            $statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao, SUM(qst.valor_questao) AS pontuacao 
-                FROM questionario q 
+            $statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao, SUM(qst.valor_questao) AS pontuacao FROM questionario q 
                 INNER JOIN materia m ON q.materia = m.id 
                 INNER JOIN questionario_questao qq ON qq.id_questionario = q.id 
                 INNER JOIN questao qst ON qq.id_questao = qst.id
+                GROUP BY q.id, q.titulo, m.nome, q.data_criacao
                 ORDER BY q.data_criacao DESC;'
             );
             

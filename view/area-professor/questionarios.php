@@ -34,11 +34,11 @@
                 </div>
             <?php unset($_SESSION['status_cadastro_questionario']); endif; ?>
             
-            <?php if(isset($_SESSION['status_exclusao_alternativa'])): ?>
+            <?php if(isset($_SESSION['status_exclusao_questionario'])): ?>
                 <div class="form-field mb-3">
-                    <p><?= $_SESSION['status_exclusao_alternativa'] ? '<i style="color: green">Questionário excluido com sucesso!</i>' : '<i style="color: red">Falha ao excluir a questionário</i>'?></p>
+                    <p><?= $_SESSION['status_exclusao_questionario'] ? '<i style="color: green">Questionário excluido com sucesso!</i>' : '<i style="color: red">Falha ao excluir a questionário</i>'?></p>
                 </div>
-            <?php unset($_SESSION['status_exclusao_alternativa']); endif; ?>
+            <?php unset($_SESSION['status_exclusao_questionario']); endif; ?>
 
             <?php if(!empty($_SESSION['questionarios'])): $letras = range('A', 'Z');?>
                 <?php foreach($_SESSION['questionarios'] as $indice1 => $questionario): ?>
@@ -58,7 +58,7 @@
 
                         <div class="card-footer d-flex justify-content-end gap-2">
                             <a href="editar-questionario.php?id=<?=$questionario->getId()?>"><button class="btn btn-outline-primary btn-sm">Editar</button></a>
-                            <a href="../../controller/ProfessorController.php?operacao=excluir_questionario&questaoId=<?=$questionario->getId()?>"><button class="btn btn-outline-danger btn-sm">Excluir</button></a>
+                            <a href="../../controller/ProfessorController.php?operacao=excluir_questionario&idQuestionario=<?=$questionario->getId()?>"><button class="btn btn-outline-danger btn-sm">Excluir</button></a>
                         </div>
                     </div>
                 <?php endforeach; ?>
