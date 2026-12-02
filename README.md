@@ -21,6 +21,6 @@ repositório na pasta 'htdocs', caso seja utilizado o XAMPP.
 
 ## Status
 
-Em progresso (Fase inicial)
+Em progresso (Fase final)
 
-Data da ultima atualização: 25/11/2026
+Data da ultima atualização: 02/12/2026
