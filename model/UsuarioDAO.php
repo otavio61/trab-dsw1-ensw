@@ -17,7 +17,7 @@
             
             $result = $statement->fetchObject(Usuario::class);
 
-            return $result && password_verify($form['senha'], $result->senha) ? $result : false;
+            return $result && password_verify($form['senha'], $result->getSenha()) ? $result : false;
         }
 
         public function registrarUsuario(array $form): bool {

@@ -1,5 +1,6 @@
 <?php 
     require_once '../../model/VO/Questao.php';
+    require_once '../../model/VO/Alternativa.php';
 
     session_start(); 
 
@@ -34,40 +35,40 @@
                 </div>
             <?php unset($_SESSION['status_cadastro_alternativa']); endif; ?>
 
-            <?php if(!empty($_SESSION['questoes'])): $letras = range('A', 'Z'); ?>
-                <?php foreach($_SESSION['questoes'] as $indice => $questao): ?>
+            <?php if(!empty($_SESSION['questoes'])): $letras = range('A', 'Z');?>
+                <?php foreach($_SESSION['questoes'] as $indice1 => $questao): ?>
                     <div class="card mb-3 shadow-sm">
                         <div class="card-header d-flex justify-content-between align-items-center">
                             <div>
-                                <strong>Questão <?=$indice + 1?></strong>
-                                <span class="text-muted small ms-2"><?=$questao->materia?> - ID: <?=$questao->id?></span>
+                                <strong>Questão <?=$indice1 + 1?></strong>
+                                <span class="text-muted small ms-2"><?=$questao->getMateria()?> - ID: <?=$questao->getId()?></span>
                             </div>
 
-                            <span class="badge text-bg-primary"><?=$questao->valor_questao?> ponto</span>
+                            <span class="badge text-bg-primary"><?=$questao->getValorQuestao()?> ponto</span>
                         </div>
 
                         <div class="card-body">
-                            <h5 class="card-title mb-3"><?=$questao->enunciado?></h5>
+                            <h5 class="card-title mb-3"><?=$questao->getEnunciado()?></h5>
 
                             <p class="text-muted small fw-semibold mb-2">Alternativas</p>
                             
                             <ul class="list-group">
-                                <?php foreach($questao->alternativas as $i => $alternativa): ?>
+                                <?php foreach($questao->getAlternativas() as $indice2 => $alternativa): ?>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        <?=$letras[$i]?>) <?=$alternativa['descricao']?>
-                                        <?=$alternativa['resposta_correta'] ? '<span class="text-success">✓</span>' : '<span class="text-danger">✕</span>'?>
+                                        <?=$letras[$indice2]?>) <?=$alternativa->getDescricao()?>
+                                        <?=$alternativa->isRespostaCorreta() ? '<span class="text-success">✓</span>' : '<span class="text-danger">✕</span>'?>
                                     </li>
                                 <?php endforeach; ?>
                             </ul>
                         </div>
 
                         <div class="card-footer d-flex justify-content-end gap-2">
-                            <a href="editar-questao.php?id=<?=$questao->id?>"><button class="btn btn-outline-primary btn-sm">Editar</button></a>
-                            <a href="../../controller/ProfessorController.php?operacao=excluir_questao&questaoId=<?=$questao->id?>"><button class="btn btn-outline-danger btn-sm">Excluir</button></a>
+                            <a href="editar-questao.php?id=<?=$questao->getId()?>"><button class="btn btn-outline-primary btn-sm">Editar</button></a>
+                            <a href="../../controller/ProfessorController.php?operacao=excluir_questao&questaoId=<?=$questao->getId()?>"><button class="btn btn-outline-danger btn-sm">Excluir</button></a>
                         </div>
                     </div>
                 <?php endforeach; ?>
-            <?php endif; ?>
+            <?php endif;?>
         </div>
             
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>

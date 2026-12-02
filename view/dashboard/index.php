@@ -35,7 +35,7 @@
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ações do professor</a>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="../../controller/ProfessorController.php?operacao=obter_questoes">Visualizar banco de questões</a></li>
-                                    <li><a class="dropdown-item" href="../../controller/ProfessorController.php?operacao=buscar_materias_questionario">Criar novo questionário</a></li>
+                                    <li><a class="dropdown-item" href="../../controller/ProfessorController.php?operacao=buscar_materias_questionario">Visualizar questionários</a></li>
                                     <li><a class="dropdown-item" href="#">Something else here</a></li>
                                 </ul>
                             </li>

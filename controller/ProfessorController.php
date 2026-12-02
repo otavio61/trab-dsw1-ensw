@@ -43,6 +43,10 @@
             $professorController->excluirAlternativaQuestao();
         break;
 
+        case 'obter_questionarios':
+            $professorController->excluirAlternativaQuestao();
+        break;
+
         case 'cadastrar_questionario':
             $professorController->adicionarQuestionario();
         break;
@@ -190,6 +194,18 @@
             header("Location: ../view/area-professor/editar-questao.php?id=$questaoId");
         }
 
+        public function obterQuestionarios(){
+            require_once '../model/QuestaoDAO.php';
+
+            session_start();
+
+            $questoesDAO = new QuestaoDAO();
+
+            $_SESSION['questionarios'] = $questoesDAO->obterQuestionarios();
+
+            //header("Location: ../view/area-professor/novo-questionario.php");   
+        }
+
         public function adicionarQuestionario(){
             require_once '../model/QuestaoDAO.php';
 
@@ -200,6 +216,8 @@
             $questoesDAO = new QuestaoDAO();
 
             $_SESSION['status_cadastro_questionario'] = $questoesDAO->adicionarQuestionario($form);
+
+            header("Location: ../view/area-professor/novo-questionario.php");
         }
         
         public function editarQuestionario(){

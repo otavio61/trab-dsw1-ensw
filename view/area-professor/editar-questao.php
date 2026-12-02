@@ -27,21 +27,21 @@
             <form action="../../controller/ProfessorController.php" method="POST">
                 <div class="form-field mb-3">
                     <label for="enunciadoId" class="form-label">Enunciado:</label>
-                    <input type="text" class="form-control" name="enunciado" value="<?=$questao->enunciado?>" id="enunciadoId" required>
+                    <input type="text" class="form-control" name="enunciado" value="<?=$questao->getEnunciado()?>" id="enunciadoId" required>
                 </div>
 
                 <div class="form-field mb-3">
                     <label for="valorQuestaoId" class="form-label">Valor da questão:</label>
-                    <input type="number" step="1" min="1" class="form-control" name="valorQuestao" value="<?=$questao->valor_questao?>" id="valorQuestaoId" required>
+                    <input type="number" step="1" min="1" class="form-control" name="valorQuestao" value="<?=$questao->getValorQuestao()?>" id="valorQuestaoId" required>
                 </div>
 
                 <div class="form-field mb-3">
                     <label for="materiaId" class="form-label">Materia:</label>
-                    <input type="text" class="form-control" name="materia" value="<?=$questao->materia?>" id="materiaId" disabled required>
+                    <input type="text" class="form-control" name="materia" value="<?=$questao->getMateria()?>" id="materiaId" disabled required>
                 </div>
 
                 <div class="mb-3 mt-3">
-                    <input type="hidden" class="form-control" name="questaoId" value="<?=$questao->id?>" id="questaoId" required>
+                    <input type="hidden" class="form-control" name="questaoId" value="<?=$questao->getId()?>" id="questaoId" required>
                     <button type="submit" name="operacao" value="editar_questao" class="btn btn-primary">Editar</button>
                     <a href="questoes.php"><button type="button" class="btn btn-secondary">Voltar</button></a>
                 </div>
@@ -97,38 +97,38 @@
             
             <h1>Alternativas</h1>
 
-            <?php $count = 1; foreach($questao->alternativas as $alternativa): ?>
+            <?php foreach($questao->getAlternativas() as $indice => $alternativa): ?>
                 <form action="../../controller/ProfessorController.php" method="POST">
                     <div class="form-field mb-3">
-                        <label for="descricaoId" class="form-label">Alternativa <?=$count++?>:</label>
-                        <input type="text" class="form-control" name="descricao" value="<?=$alternativa['descricao']?>" id="descricaoId" required>
+                        <label for="descricaoId" class="form-label">Alternativa <?=$indice++?>:</label>
+                        <input type="text" class="form-control" name="descricao" value="<?=$alternativa->getDescricao()?>" id="descricaoId" required>
                     </div>
 
                     <p>Resposta correta:</p>
 
                     <div class="form-field">
-                        <input class="radio" name="respostaCorreta" type="radio" value="1" id="radioLabel" <?=$alternativa['resposta_correta'] != 1 ?: 'checked'?> required/>
+                        <input class="radio" name="respostaCorreta" type="radio" value="1" id="radioLabel" <?=!$alternativa->isRespostaCorreta() ?: 'checked'?> required/>
                         <label for="radioLabel">Sim</label>
                     </div>
 
                     <div class="form-field">
-                        <input class="radio" name="respostaCorreta" type="radio" value="0" <?=$alternativa['resposta_correta'] != 0 ?: 'checked'?> id="radioLabel2" />
+                        <input class="radio" name="respostaCorreta" type="radio" value="0" <?=!$alternativa->isRespostaCorreta() ?: 'checked'?> id="radioLabel2" />
                         <label for="radioLabel2">Não</label>
                     </div>
 
                     <div class="mb-3 mt-3">
-                        <input type="hidden" class="form-control" name="questaoId" value="<?=$questao->id?>" id="questaoId" required>
-                        <input type="hidden" class="form-control" name="alternativaId" value="<?=$alternativa['id']?>" id="alternativaId" required>
+                        <input type="hidden" class="form-control" name="questaoId" value="<?=$questao->getId()?>" id="questaoId" required>
+                        <input type="hidden" class="form-control" name="alternativaId" value="<?=$alternativa->getId()?>" id="alternativaId" required>
                         <button type="submit" name="operacao" value="editar_alternativa_questao" class="btn btn-primary">Editar</button>
-                        <a href="../../controller/ProfessorController.php?operacao=excluir_alternativa_questao&alternativaId=<?=$alternativa['id']?>&questaoId=<?=$questao->id?>"><button type="button" class="btn btn-danger">Excluir</button></a>
+                        <a href="../../controller/ProfessorController.php?operacao=excluir_alternativa_questao&alternativaId=<?=$alternativa->getId()?>&questaoId=<?=$questao->id?>"><button type="button" class="btn btn-danger">Excluir</button></a>
                     </div>
                 </form>
                 
-                <?php if(isset($_SESSION["status_edicao_alternativa_{$alternativa['id']}"])): ?>
+                <?php if(isset($_SESSION["status_edicao_alternativa_{$alternativa->getId()}"])): ?>
                     <div class="form-field mb-3">
-                        <p><?= $_SESSION["status_edicao_alternativa_{$alternativa['id']}"] ? '<i style="color: green">Alternativa alterada com sucesso!</i>' : '<i style="color: red">Falha ao alterar a alternativa</i>'?></p>
+                        <p><?= $_SESSION["status_edicao_alternativa_{$alternativa->getId()}"] ? '<i style="color: green">Alternativa alterada com sucesso!</i>' : '<i style="color: red">Falha ao alterar a alternativa</i>'?></p>
                     </div>
-                <?php unset($_SESSION["status_edicao_alternativa_{$alternativa['id']}"]); endif; ?> 
+                <?php unset($_SESSION["status_edicao_alternativa_{$alternativa->getId()}"]); endif; ?> 
             <?php endforeach; ?>
         </div>
 

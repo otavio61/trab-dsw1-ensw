@@ -1,4 +1,6 @@
 <?php 
+    require_once '../../model/VO/Materia.php';
+
     session_start(); 
 
     if(!isset($_SESSION['id']) || $_SESSION['tipo_usuario'] != 1 || empty($_SESSION['materias'])) {
@@ -36,7 +38,7 @@
 
                     <select name="materia" id="materiaId">
                         <?php foreach ($_SESSION['materias'] as $materia): ?>
-                            <option value=<?= $materia['id']?>><?= $materia['nome']?></option>
+                            <option value=<?= $materia->getId()?>><?= $materia->getNome()?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>

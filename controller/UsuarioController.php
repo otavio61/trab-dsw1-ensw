@@ -1,27 +1,36 @@
 <?php
-    if($_SERVER['REQUEST_METHOD'] === 'GET')
+    if($_SERVER['REQUEST_METHOD'] === 'GET'){
         $operacao = $_GET['operacao'];
-    else if ($_SERVER['REQUEST_METHOD'] === 'POST')
+        $usuarioController = new UsuarioController();
+
+        switch($operacao){
+            case 'sair':
+                $usuarioController->logoff();
+            break;
+
+            default:
+                header('Location: ../');
+        }
+
+    }else if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         $operacao = $_POST['operacao'];
+        $usuarioController = new UsuarioController();
 
-    $usuarioController = new UsuarioController();
+        switch($operacao){
+            case 'acessar':
+                $usuarioController->login();
+            break;
 
-    switch($operacao){
-        case 'acessar':
-            $usuarioController->login();
-        break;
+            case 'registrar':
+                $usuarioController->cadastrarUsuario();
+            break;        
 
-        case 'sair':
-            $usuarioController->logoff();
-        break;
+            default:
+                header('Location: ../');
+        }
 
-        case 'registrar':
-            $usuarioController->cadastrarUsuario();
-        break;        
-
-        default:
-            header('Location: ../');
-            exit;
+    }else{
+        header('Location: ../');
     }
 
     class UsuarioController{
@@ -38,10 +47,11 @@
             $consulta = $usuarioDAO->obterUsuario($form);
 
             if($consulta){
-                $_SESSION['id'] = $consulta->id;
-                $_SESSION['nome'] = $consulta->nome;
-                $_SESSION['email'] = $consulta->email;
-                $_SESSION['tipo_usuario'] = $consulta->tipo_usuario;
+                $_SESSION['id'] = $consulta->getId();
+                $_SESSION['nome'] = $consulta->getNome();
+                $_SESSION['email'] = $consulta->getEmail();
+                $_SESSION['data_nascimento'] = $consulta->getDataNacimento();
+                $_SESSION['tipo_usuario'] = $consulta->getTipoUsuario();
 
                 $_SESSION['sucesso'] = true; // marca o sucesso pra verificar depois no inicio
                 header('Location: ../view/dashboard/');
