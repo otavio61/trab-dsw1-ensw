@@ -2,7 +2,7 @@
     if($_SERVER['REQUEST_METHOD'] === 'GET'){
         $operacao = $_GET['operacao'];
         $professorController = new ProfessorController();
-        
+
         switch($operacao){
             case 'obter_questoes':
                 $professorController->obterQuestoes();
@@ -68,7 +68,6 @@
 
             default:    
                 header('Location: ../');
-                exit;
         }
     }else{
         header('Location: ../');
