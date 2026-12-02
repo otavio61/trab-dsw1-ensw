@@ -1,10 +1,77 @@
 <?php
-    if($_SERVER['REQUEST_METHOD'] === 'GET')
+    if($_SERVER['REQUEST_METHOD'] === 'GET'){
         $operacao = $_GET['operacao'];
-    else if ($_SERVER['REQUEST_METHOD'] === 'POST')
-        $operacao = $_POST['operacao'];
+        $professorController = new ProfessorController();
+        switch($operacao){
+            case 'obter_questoes':
+                $professorController->obterQuestoes();
+            break;
 
-    $professorController = new ProfessorController();
+            case 'buscar_materias_questao':
+                $professorController->obterMateriasQuestao();
+            break;
+
+            case 'buscar_materias_questionario':
+                $professorController->obterMateriasQuestionario();
+            break;
+
+            case 'excluir_questao':
+                $professorController->excluirQuestao();
+            break;
+
+            case 'excluir_alternativa_questao':
+                $professorController->excluirAlternativaQuestao();
+            break;
+
+            case 'buscar_questionarios':
+                $professorController->obterQuestionarios();
+            break;
+
+            case 'excluir_questionario':
+                $professorController->excluirQuestionario();
+            break;
+
+            default:    
+                header('Location: ../');
+
+        }
+
+    }else if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+        $operacao = $_POST['operacao'];
+        $professorController = new ProfessorController();
+        switch($operacao){
+            case 'cadastrar_questao':
+                $professorController->adicionarQuestao();
+            break;        
+            
+            case 'editar_questao':
+                $professorController->editarQuestao();
+            break;
+
+            case 'cadastrar_alternativa_questao':
+                $professorController->adicionarAlternativaQuestao();
+            break;
+
+            case 'editar_alternativa_questao':
+                $professorController->editarAlternativaQuestao();
+            break;
+
+            case 'cadastrar_questionario':
+                $professorController->adicionarQuestionario();
+            break;
+
+            case 'editar_questionario':
+                //
+            break;
+
+            default:    
+                header('Location: ../');
+                exit;
+        }
+    }else{
+        header('Location: ../');
+    }
+
 
     switch($operacao){
         case 'obter_questoes':
