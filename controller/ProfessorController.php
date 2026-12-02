@@ -43,8 +43,8 @@
             $professorController->excluirAlternativaQuestao();
         break;
 
-        case 'obter_questionarios':
-            $professorController->excluirAlternativaQuestao();
+        case 'buscar_questionarios':
+            $professorController->obterQuestionarios();
         break;
 
         case 'cadastrar_questionario':
@@ -55,7 +55,7 @@
 
         break;
 
-        case 'remover_questionario':
+        case 'excluir_questionario':
 
         break;
 
@@ -78,25 +78,25 @@
         }
 
         public function obterMateriasQuestao(){
-            require_once '../model/QuestaoDAO.php';
+            require_once '../model/MateriaDAO.php';
 
             session_start();
 
-            $questoesDAO = new QuestaoDAO();
+            $materiaDAO = new MateriaDAO();
 
-            $_SESSION['materias'] = $questoesDAO->obterMaterias();
+            $_SESSION['materias'] = $materiaDAO->obterMaterias();
 
             header('Location: ../view/area-professor/nova-questao.php');
         }
 
         public function obterMateriasQuestionario(){
-            require_once '../model/QuestaoDAO.php';
+            require_once '../model/MateriaDAO.php';
 
             session_start();
 
-            $questoesDAO = new QuestaoDAO();
+            $materiaDAO = new MateriaDAO();
 
-            $_SESSION['materias'] = $questoesDAO->obterMaterias();
+            $_SESSION['materias'] = $materiaDAO->obterMaterias();
 
             header('Location: ../view/area-professor/novo-questionario.php');
         }
@@ -110,7 +110,7 @@
 
             $questoesDAO = new QuestaoDAO();
 
-            $_SESSION['status_cadastro'] = $questoesDAO->adicionarQuestao($form);
+            $_SESSION['status_cadastro_questao'] = $questoesDAO->adicionarQuestao($form);
 
             ProfessorController::obterQuestoes();
         }
@@ -124,7 +124,7 @@
 
             $questoesDAO = new QuestaoDAO();
 
-            $_SESSION['status_edicao'] = $questoesDAO->editarQuestao($form);
+            $_SESSION['status_edicao_questao'] = $questoesDAO->editarQuestao($form);
 
             $_SESSION['questoes'] = $questoesDAO->obterQuestoes();
 
@@ -140,7 +140,7 @@
 
             $questoesDAO = new QuestaoDAO();
 
-            $_SESSION['status_cadastro_alternativa'] = $questoesDAO->excluirQuestao($questaoId);
+            $_SESSION['status_exclusao_questao'] = $questoesDAO->excluirQuestao($questaoId);
 
             ProfessorController::obterQuestoes();
         }
@@ -195,48 +195,48 @@
         }
 
         public function obterQuestionarios(){
-            require_once '../model/QuestaoDAO.php';
+            require_once '../model/QuestionarioDAO.php';
 
             session_start();
 
-            $questoesDAO = new QuestaoDAO();
+            $questionarioDAO = new QuestionarioDAO();
 
-            $_SESSION['questionarios'] = $questoesDAO->obterQuestionarios();
+            $_SESSION['questionarios'] = $questionarioDAO->obterQuestionarios();
 
-            //header("Location: ../view/area-professor/novo-questionario.php");   
+            header("Location: ../view/area-professor/questionarios.php");   
         }
 
         public function adicionarQuestionario(){
-            require_once '../model/QuestaoDAO.php';
+            require_once '../model/QuestionarioDAO.php';
 
             session_start();
 
             $form = filter_input_array(INPUT_POST, FILTER_DEFAULT);
 
-            $questoesDAO = new QuestaoDAO();
+            $questionarioDAO = new QuestionarioDAO();
 
-            $_SESSION['status_cadastro_questionario'] = $questoesDAO->adicionarQuestionario($form);
+            $_SESSION['status_cadastro_questionario'] = $questionarioDAO->adicionarQuestionario($form);
 
             header("Location: ../view/area-professor/novo-questionario.php");
         }
         
         public function editarQuestionario(){
-            require_once '../model/QuestaoDAO.php';
+            require_once '../model/QuestionarioDAO.php';
 
             session_start();
 
-            $questoesDAO = new QuestaoDAO();
+            $questionarioDAO = new QuestionarioDAO();
 
-            $_SESSION['status_edicao_questionario'] = $questoesDAO->editarQuestionario();
+            $_SESSION['status_edicao_questionario'] = $questionarioDAO->editarQuestionario();
         }
 
-        public function removerQuestionario(){
-            require_once '../model/QuestaoDAO.php';
+        public function excluirQuestionario(){
+            require_once '../model/QuestionarioDAO.php';
 
             session_start();
             
-            $questoesDAO = new QuestaoDAO();
+            $questionarioDAO = new QuestionarioDAO();
 
-            $_SESSION['status_exclusao_questionario'] = $questoesDAO->excluirQuestionario();
+            $_SESSION['status_exclusao_questionario'] = $questionarioDAO->excluirQuestionario();
         }
     }

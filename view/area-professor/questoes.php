@@ -17,7 +17,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-        <title>Questionários | BAT Banco de questões</title>
+        <title>Questões | BAT Banco de questões</title>
     </head>
 
     <body>
@@ -29,11 +29,17 @@
                 <a href="../../controller/ProfessorController.php?operacao=buscar_materias_questao"><button type="button" class="btn btn-primary">Nova questão</button></a>
             </div>
 
-            <?php if(isset($_SESSION['status_cadastro_alternativa'])): ?>
+            <?php if(isset($_SESSION['status_cadastro_questao'])): ?>
                 <div class="form-field mb-3">
-                    <p><?= $_SESSION['status_cadastro_alternativa'] ? '<i style="color: green">Questão alterada com sucesso!</i>' : '<i style="color: red">Falha ao alterar a questão</i>'?></p>
+                    <p><?= $_SESSION['status_cadastro_questao'] ? '<i style="color: green">Questão criado com sucesso!</i>' : '<i style="color: red">Falha ao criar a questão</i>'?></p>
                 </div>
-            <?php unset($_SESSION['status_cadastro_alternativa']); endif; ?>
+            <?php unset($_SESSION['status_cadastro_questao']); endif; ?>
+            
+            <?php if(isset($_SESSION['status_exclusao_questao'])): ?>
+                <div class="form-field mb-3">
+                    <p><?= $_SESSION['status_exclusao_questao'] ? '<i style="color: green">Questão excluida com sucesso!</i>' : '<i style="color: red">Falha ao excluir a questão</i>'?></p>
+                </div>
+            <?php unset($_SESSION['status_exclusao_questao']); endif; ?>
 
             <?php if(!empty($_SESSION['questoes'])): $letras = range('A', 'Z');?>
                 <?php foreach($_SESSION['questoes'] as $indice1 => $questao): ?>
