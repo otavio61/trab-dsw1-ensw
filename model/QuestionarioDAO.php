@@ -11,6 +11,7 @@
         public function obterQuestionarios(): array {
             require_once 'VO/Questionario.php';
             require_once 'VO/Questao.php';
+            require_once 'VO/Alternativa.php';
 
             $statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao, SUM(qst.valor_questao) AS pontuacao FROM questionario q 
                 INNER JOIN materia m ON q.materia = m.id 
@@ -30,11 +31,59 @@
                 $statement->bindValue(':id', $questionario->getId(), PDO::PARAM_INT);
                 $statement->execute();
                 $questoes = $statement->fetchAll(PDO::FETCH_CLASS, Questao::class);
-                
+
+                foreach ($questoes as $q) {
+                    $statementAlternativas = $this->conexao->prepare('SELECT id, descricao, resposta_correta FROM alternativa_questao WHERE id_questao = :id');
+                    $statementAlternativas->bindValue(':id', $q->getId());
+                    $statementAlternativas->execute();
+                    $alternativas = $statementAlternativas->fetchAll(PDO::FETCH_CLASS, Alternativa::class);    
+
+                    $q->setAlternativas($alternativas);
+                }
+
                 $questionario->setQuestoes($questoes);
             }
 
             return $arrayQuestionarios;
+        }
+
+        public function obterQuestionario(int $id): Questionario {
+            require_once 'VO/Questionario.php';
+            require_once 'VO/Questao.php';
+            require_once 'VO/Alternativa.php';
+
+            $statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao, SUM(qst.valor_questao) AS pontuacao FROM questionario q 
+                INNER JOIN materia m ON q.materia = m.id 
+                INNER JOIN questionario_questao qq ON qq.id_questionario = q.id 
+                INNER JOIN questao qst ON qq.id_questao = qst.id
+                GROUP BY q.id, q.titulo, m.nome, q.data_criacao
+                ORDER BY q.data_criacao DESC WHERE id = :id'
+            );
+            $statement->bindValue(':id', $id);
+            
+            //$statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao FROM questionario q INNER JOIN materia m ON q.materia = m.id ORDER BY q.data_criacao DESC');
+            $statement->execute();
+
+            $questionario = $statement->fetchObject(Questionario::class);
+
+            $statement = $this->conexao->prepare('SELECT q.* FROM questao q INNER JOIN questionario_questao qq ON qq.id_questao = q.id WHERE qq.id_questionario = :id');
+            $statement->bindValue(':id', $questionario->getId(), PDO::PARAM_INT);
+            $statement->execute();
+            $questoes = $statement->fetchAll(PDO::FETCH_CLASS, Questao::class);
+
+            foreach ($questoes as $q) {
+                $statementAlternativas = $this->conexao->prepare('SELECT id, descricao, resposta_correta FROM alternativa_questao WHERE id_questao = :id');
+                $statementAlternativas->bindValue(':id', $q->getId());
+                $statementAlternativas->execute();
+                $alternativas = $statementAlternativas->fetchAll(PDO::FETCH_CLASS, Alternativa::class);    
+
+                $q->setAlternativas($alternativas);
+            }
+
+            $questionario->setQuestoes($questoes);
+            
+
+            return $questionario;
         }
 
         public function adicionarQuestionario($form): bool {
@@ -82,5 +131,29 @@
             $statement->execute();
 
             return $statement->rowCount() != 0;
+        }
+
+        public function registrarRespostaQuestionario($form): bool {
+            require_once 'VO/Questionario.php';
+            require_once 'VO/Questao.php';
+            require_once 'VO/Alternativa.php';
+
+            session_start();
+
+            $statement = $this->conexao->prepare('INSERT INTO tentativa_usuario (id_questionario, id_usuario) VALUES :id_questionario, :id_usuario');
+            $statement->bindParam(':id_questionario', $form['idQuestionario']);
+            $statement->bindParam(':id_usuario', $_SESSION['id']);
+            $statement->execute();
+
+            if($statement->rowCount() == 0) return false;
+
+            $questionario = QuestionarioDAO::obterQuestionario($_SESSION['idQuestionario']);
+
+            foreach($questionario->getQuestoes() as $questoes){
+                $statement = $this->conexao->prepare('INSERT INTO tentativa_questao (id_questao, id_tentativa, resposta) VALUE :id_questao, :id_tentativa, :resposta');
+                $statement->bindParam(':id_questao', );
+                $statement->bindParam(':id_tentativa');
+                $statement->bindParam(':resposta');
+            }
         }
     }

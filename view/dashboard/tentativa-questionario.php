@@ -19,12 +19,11 @@ if (!isset($_SESSION['id'])) {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
-            integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
         <title>Página Inicial | BAT Banco de questões</title>
     </head>
 
-    <?php $questionario = $_SESSION['questionarios'][array_search($_GET['id'], array_map(fn(Questionario $q) => $q->getId(), $_SESSION['questionarios']))];?>
+    <?php $questionario = $_SESSION['questionarios'][array_search($_GET['id'], array_map(fn(Questionario $q) => $q->getId(), $_SESSION['questionarios']))]; $_SESSION['questionario_selecionado'] = $questionario;?>
 
     <body class="container">
         <div class="container py-5">
@@ -40,18 +39,19 @@ if (!isset($_SESSION['id'])) {
 
                             <p class="text-muted"> Responda todas as questões abaixo.</p>
 
-                            <div class="d-flex justify-content-between mb-2">
+                            <!-- <div class="d-flex justify-content-between mb-2">
                                 <small id="contador">0 de 5 respondidas</small>
                                 <small id="percentual">0%</small>
                             </div>
 
                             <div class="progress">
                                 <div id="progresso" class="progress-bar" role="progressbar" style="width: 0%"></div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
 
-                    <form id="formQuestionario">
+                    <form action="teste.php" method="POST" id="formQuestionario">
+                        <input type="hidden" name="idQuestionario" value="<?=$questionario->getId()?>">
 
                         <div class="card shadow-sm mb-3">
                             <?php foreach ($questionario->getQuestoes() as $indice1 => $questao): ?>
@@ -61,10 +61,11 @@ if (!isset($_SESSION['id'])) {
 
                                     <?php $letras = range('A', 'Z'); foreach($questao->getAlternativas() as $indice2 => $alternativa): ?>
                                         <div class="form-check mb-2">
-                                            <input class="form-check-input" type="radio" name="q1" value="A" id="q1a">
-                                            <label class="form-check-label" for="q1a">
-                                                <?=$letras[$indice2]?>) <?=$alternativa->getDescricao()?>
-                                            </label>
+                                            <input type="hidden" name="questao_<?=$questao->getId()?>" value="<?=$questao->getId()?>">
+                                            
+                                            <input class="form-check-input" type="radio" name="alternativa_<?=$questao->getId()?>" value="<?=$alternativa->getId()?>" id="alternativa_<?=$questao->getId()?>" required>
+                                            
+                                            <label class="form-check-label" for="alternativa_<?=$questao->getId()?>"><?=$letras[$indice2]?>) <?=$alternativa->getDescricao()?></label>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>

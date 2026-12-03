@@ -70,6 +70,14 @@
                 //
             break;
 
+            case 'registrar_resposta_questionario':
+                $professorController->registrarRespostaQuestionario();
+            break;
+
+            case 'obter_respostas_questionario':
+                //
+            break;
+
             default:    
                 header('Location: ../');
         }
@@ -269,5 +277,9 @@
             $_SESSION['status_exclusao_questionario'] = $questionarioDAO->excluirQuestionario($idQuestionario);
 
             ProfessorController::obterQuestionarios();
+        }
+
+        public function registrarRespostaQuestionario(){
+            session_start();
         }
     }
