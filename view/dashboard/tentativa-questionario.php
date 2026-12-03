@@ -57,7 +57,7 @@ if (!isset($_SESSION['id'])) {
                             <?php foreach ($questionario->getQuestoes() as $indice1 => $questao): ?>
                                 <div class="card-body">
 
-                                    <h5 class="mb-3"><?=$indice1 + 1?> . <?=$questao->getEnunciado()?></h5>
+                                    <h5 class="mb-3"><?=$indice1 + 1?> . <?=$questao->getEnunciado()?> (<?=$questao->getValorQuestao()?>)</h5>
 
                                     <?php $letras = range('A', 'Z'); foreach($questao->getAlternativas() as $indice2 => $alternativa): ?>
                                         <div class="form-check mb-2">
