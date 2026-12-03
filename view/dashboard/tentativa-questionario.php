@@ -50,7 +50,7 @@ if (!isset($_SESSION['id'])) {
                         </div>
                     </div>
 
-                    <form action="teste.php" method="POST" id="formQuestionario">
+                    <form action="../../controller/ProfessorController.php" method="POST" id="formQuestionario">
                         <input type="hidden" name="idQuestionario" value="<?=$questionario->getId()?>">
 
                         <div class="card shadow-sm mb-3">
@@ -75,13 +75,9 @@ if (!isset($_SESSION['id'])) {
                         <div class="card shadow-sm">
                             <div class="card-body">
 
-                                <div class="alert alert-info">
-                                    Confira suas respostas antes de finalizar.
-                                </div>
+                                <div class="alert alert-info">Confira suas respostas antes de finalizar.</div>
 
-                                <button type="submit" class="btn btn-primary btn-lg w-100">
-                                    Finalizar questionário
-                                </button>
+                                <button type="submit" name="operacao" value="registrar_resposta_questionario" class="btn btn-primary btn-lg w-100">Finalizar questionário </button>
 
                             </div>
                         </div>

@@ -280,6 +280,14 @@
         }
 
         public function registrarRespostaQuestionario(){
+            require_once '../model/QuestionarioDAO.php';
+
             session_start();
+
+            $form = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+
+            $questionarioDAO = new QuestionarioDAO();
+
+            $questionarioDAO->registrarRespostaQuestionario($form);
         }
     }

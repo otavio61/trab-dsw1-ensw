@@ -56,10 +56,11 @@
                 INNER JOIN materia m ON q.materia = m.id 
                 INNER JOIN questionario_questao qq ON qq.id_questionario = q.id 
                 INNER JOIN questao qst ON qq.id_questao = qst.id
+                WHERE q.id = :id
                 GROUP BY q.id, q.titulo, m.nome, q.data_criacao
-                ORDER BY q.data_criacao DESC WHERE id = :id'
+                ORDER BY q.data_criacao DESC'
             );
-            $statement->bindValue(':id', $id);
+            $statement->bindValue(':id', $id, PDO::PARAM_INT);
             
             //$statement = $this->conexao->prepare('SELECT q.id, q.titulo, m.nome AS materia, q.data_criacao FROM questionario q INNER JOIN materia m ON q.materia = m.id ORDER BY q.data_criacao DESC');
             $statement->execute();
@@ -137,23 +138,28 @@
             require_once 'VO/Questionario.php';
             require_once 'VO/Questao.php';
             require_once 'VO/Alternativa.php';
-
-            session_start();
-
-            $statement = $this->conexao->prepare('INSERT INTO tentativa_usuario (id_questionario, id_usuario) VALUES :id_questionario, :id_usuario');
+        
+            $statement = $this->conexao->prepare('INSERT INTO tentativa_usuario (id_questionario, id_usuario) VALUES (:id_questionario, :id_usuario)');
             $statement->bindParam(':id_questionario', $form['idQuestionario']);
             $statement->bindParam(':id_usuario', $_SESSION['id']);
             $statement->execute();
 
+            $idTentativa = $this->conexao->lastInsertId();
+
             if($statement->rowCount() == 0) return false;
 
-            $questionario = QuestionarioDAO::obterQuestionario($_SESSION['idQuestionario']);
+            $questionario = QuestionarioDAO::obterQuestionario($form['idQuestionario']);
 
-            foreach($questionario->getQuestoes() as $questoes){
-                $statement = $this->conexao->prepare('INSERT INTO tentativa_questao (id_questao, id_tentativa, resposta) VALUE :id_questao, :id_tentativa, :resposta');
-                $statement->bindParam(':id_questao', );
-                $statement->bindParam(':id_tentativa');
-                $statement->bindParam(':resposta');
+            foreach($questionario->getQuestoes() as $questao){
+                $statement = $this->conexao->prepare('INSERT INTO tentativa_questao (id_questao, id_tentativa, resposta) VALUE (:id_questao, :id_tentativa, :resposta)');
+                $statement->bindValue(':id_questao', $questao->getId());
+                $statement->bindValue(':id_tentativa', $idTentativa);
+                $statement->bindParam(':resposta', $form["questao_{$questao->getId()}"]);
+                $statement->execute();
+
+                if($statement->rowCount() == 0) return false;
             }
+
+            return true;
         }
     }
