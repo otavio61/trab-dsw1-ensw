@@ -58,7 +58,7 @@
 
                         <div class="card-footer d-flex justify-content-end gap-2">
                             <a href="editar-questionario.php?id=<?=$questionario->getId()?>"><button class="btn btn-outline-primary btn-sm">Editar</button></a>
-                            <a href="../../controller/ProfessorController.php?operacao=excluir_questionario&idQuestionario=<?=$questionario->getId()?>"><button class="btn btn-outline-danger btn-sm">Excluir</button></a>
+                            <!-- <a href="../../controller/ProfessorController.php?operacao=excluir_questionario&idQuestionario=<?=$questionario->getId()?>"><button class="btn btn-outline-danger btn-sm">Excluir</button></a> -->
                         </div>
                     </div>
                 <?php endforeach; ?>

@@ -66,10 +66,6 @@
                 $professorController->adicionarQuestionario();
             break;
 
-            case 'editar_questionario':
-                //
-            break;
-
             case 'registrar_resposta_questionario':
                 $professorController->registrarRespostaQuestionario();
             break;

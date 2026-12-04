@@ -36,7 +36,7 @@
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="../../controller/ProfessorController.php?operacao=obter_questoes">Visualizar banco de questões</a></li>
                                     <li><a class="dropdown-item" href="../../controller/ProfessorController.php?operacao=buscar_questionarios_edicao">Visualizar questionários</a></li>
-                                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                    <!-- <li><a class="dropdown-item" href="#">Respostas anteriores</a></li> -->
                                 </ul>
                             </li>
                         <?php endif;?>

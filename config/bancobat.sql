@@ -345,13 +345,13 @@ ALTER TABLE `questionario`
 --
 ALTER TABLE `questionario_questao`
   ADD CONSTRAINT `questionario_questao_ibfk_1` FOREIGN KEY (`id_questionario`) REFERENCES `questionario` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `questionario_questao_ibfk_2` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`);
+  ADD CONSTRAINT `questionario_questao_ibfk_2` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`) ON DELETE CASCADE; -- novo
 
 --
 -- Restrições para tabelas `tentativa_questao`
 --
 ALTER TABLE `tentativa_questao`
-  ADD CONSTRAINT `tentativa_questao_ibfk_1` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`),
+  ADD CONSTRAINT `tentativa_questao_ibfk_1` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`) ON DELETE CASCADE, -- novo
   ADD CONSTRAINT `tentativa_questao_ibfk_2` FOREIGN KEY (`id_tentativa`) REFERENCES `tentativa_usuario` (`id`) ON DELETE CASCADE;
 
 --

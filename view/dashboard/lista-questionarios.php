@@ -39,8 +39,8 @@
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ações do professor</a>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="../../controller/ProfessorController.php?operacao=obter_questoes">Visualizar banco de questões</a></li>
-                                    <li><a class="dropdown-item" href="../../controller/ProfessorController.php?operacao=buscar_questionarios">Visualizar questionários</a></li>
-                                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                    <li><a class="dropdown-item" href="../../controller/ProfessorController.php?operacao=buscar_questionarios_edicao">Visualizar questionários</a></li>
+                                    <!-- <li><a class="dropdown-item" href="#">Something else here</a></li> -->
                                 </ul>
                             </li>
                         <?php endif;?>
@@ -79,7 +79,14 @@
                 <?php endforeach; ?>
             </div>
         </div>
-        
+                    
+        <hr>
+
+        <h3>Respostas anteriores</h1>
+
+        <div class="container py-5">
+
+        </div>
 
         <a href="./" class="btn btn-secondary">Voltar</a>
 
