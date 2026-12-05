@@ -36,6 +36,10 @@
                 $professorController->excluirQuestionario();
             break;
 
+            // case 'obter_respostas_questionario':
+            //     $professorController->obterRespostasQuestionarios();
+            // break;
+
             default:    
                 header('Location: ../');
 
@@ -68,10 +72,6 @@
 
             case 'registrar_resposta_questionario':
                 $professorController->registrarRespostaQuestionario();
-            break;
-
-            case 'obter_respostas_questionario':
-                //
             break;
 
             default:    
@@ -289,4 +289,12 @@
 
             header("Location: ../view/dashboard/lista-questionarios.php");   
         }
+
+        // public function obterRespostasQuestionarios(){
+        //     require_once '../model/QuestionarioDAO.php';
+
+        //     session_start();
+
+        //     $questionarioDAO = new QuestionarioDAO();
+        // }
     }

@@ -163,9 +163,9 @@
             return true;
         }
 
-        public function obterRespostasUsuario(int $idUsuario, int $id): array{
+        public function obterRespostasUsuario(int $idUsuario): array{
             $statement = $this->conexao->prepare('SELECT * FROM tentavia_usuario WHERE id_usuario = :id_usuario');
-            $statement->bindValue(':id_questao', $id);
+            $statement->bindValue(':id_questao', $idUsuario);
             $statement->execute();
 
             $tentativas['tentativa_usuario'] = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -177,5 +177,7 @@
 
                 $tentativas["tentativa_questao_$indice"] = $statement->fetchAll(PDO::FETCH_ASSOC);
             }
+
+            return $tentativas;
         }
     }
