@@ -164,15 +164,15 @@
         }
 
         public function obterRespostasUsuario(int $idUsuario): array{
-            $statement = $this->conexao->prepare('SELECT * FROM tentavia_usuario WHERE id_usuario = :id_usuario');
-            $statement->bindValue(':id_questao', $idUsuario);
+            $statement = $this->conexao->prepare('SELECT * FROM tentativa_usuario WHERE id_usuario = :id_usuario ORDER BY id DESC');
+            $statement->bindValue(':id_usuario', $idUsuario, PDO::PARAM_INT);
             $statement->execute();
 
             $tentativas['tentativa_usuario'] = $statement->fetchAll(PDO::FETCH_ASSOC);
 
             foreach($tentativas['tentativa_usuario'] as $indice => $tentativa){
-                $statement = $this->conexao->prepare('SELECT * FROM tentavia_questao WHERE id_tentativa = :id_tentativa');
-                $statement->bindValue(':id_tentativa', $tentativa);
+                $statement = $this->conexao->prepare('SELECT * FROM tentativa_questao WHERE id_tentativa = :id_tentativa');
+                $statement->bindValue(':id_tentativa', $tentativa['id']);
                 $statement->execute();
 
                 $tentativas["tentativa_questao_$indice"] = $statement->fetchAll(PDO::FETCH_ASSOC);

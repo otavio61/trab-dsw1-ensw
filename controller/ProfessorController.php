@@ -231,7 +231,7 @@
             $questionarioDAO = new QuestionarioDAO();
 
             $_SESSION['questionarios'] = $questionarioDAO->obterQuestionarios();
-            // $_SESSION['respostas'] = $questionarioDAO->obterRespostasUsuario($_SESSION['id']);
+            $_SESSION['respostas'] = $questionarioDAO->obterRespostasUsuario($_SESSION['id']);
 
             header("Location: ../view/dashboard/lista-questionarios.php");   
         }

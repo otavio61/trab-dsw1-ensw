@@ -29,7 +29,7 @@
                     <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link active" aria-current="page" href="./">Página inicial</a></li>
                         <li class="nav-item"><a class="nav-link" href="../../controller/ProfessorController.php?operacao=buscar_questionarios_listagem">Questionários</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+                        <!-- <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li> -->
                         <?php if($_SESSION['tipo_usuario'] == 1):?>
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ações do professor</a>

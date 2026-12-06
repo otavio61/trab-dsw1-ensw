@@ -5,7 +5,7 @@ require_once '../../model/VO/Alternativa.php';
 
 session_start();
 
-if (!isset($_SESSION['id'])) {
+if (!isset($_SESSION['id']) || !isset($_GET['id'])) {
     header("Location: ../../");
     exit;
 } else if (!isset($_SESSION['questionarios'])) {
@@ -38,15 +38,6 @@ if (!isset($_SESSION['id'])) {
                             </div>
 
                             <p class="text-muted"> Responda todas as questões abaixo.</p>
-
-                            <!-- <div class="d-flex justify-content-between mb-2">
-                                <small id="contador">0 de 5 respondidas</small>
-                                <small id="percentual">0%</small>
-                            </div>
-
-                            <div class="progress">
-                                <div id="progresso" class="progress-bar" role="progressbar" style="width: 0%"></div>
-                            </div> -->
                         </div>
                     </div>
 

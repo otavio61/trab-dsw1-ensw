@@ -6,7 +6,7 @@
     if(!isset($_SESSION['id'])) {
         header("Location: ../../"); 
         exit;
-    }else if(!isset($_SESSION['questionarios'])){
+    }else if(!isset($_SESSION['questionarios']) || !isset($_SESSION['respostas'])){
         header("Location: ../../controller/ProfessorController.php?operacao=buscar_questionarios_listagem"); 
     }
 ?>
@@ -33,7 +33,7 @@
                     <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" aria-current="page" href="./">Página inicial</a></li>
                         <li class="nav-item"><a class="nav-link active" href="../../controller/ProfessorController.php?operacao=buscar_questionarios_listagem">Questionários</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+                        <!-- <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li> -->
                         <?php if($_SESSION['tipo_usuario'] == 1):?>
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ações do professor</a>
@@ -85,7 +85,32 @@
         <h3>Respostas anteriores</h1>
 
         <div class="container py-5">
+            
+            <div class="row g-4">
+                <?php foreach($_SESSION['respostas']['tentativa_usuario'] as $indice => $tentativa): ?>
+                    <?php $questionario = $_SESSION['questionarios'][array_search($tentativa['id_questionario'], array_map(fn(Questionario $q) => $q->getId(), $_SESSION['questionarios']))];?>
+                    
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
 
+                            <div class="text-primary mb-3">
+                                <i class="bi bi-pc-display fs-1"></i>
+                            </div>
+
+                            <h5 class="card-title"><?=$questionario->getTitulo()?></h5>
+
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="text-muted"><i class="bi bi-list-check"></i><?=$questionario->getMateria()?></small>
+                            </div>
+
+                            <a href="visualizar-resposta.php?idQuestionario=<?=$questionario->getId()?>&idTentativa=<?= $tentativa['id']?>"class="btn btn-primary w-100"><i class="bi bi-play-fill"></i>Visualizar Resultado</a>
+
+                        </div>
+                    </div>
+                </div>
+                <?php endforeach; ?>
+            </div>
         </div>
 
         <a href="./" class="btn btn-secondary">Voltar</a>
