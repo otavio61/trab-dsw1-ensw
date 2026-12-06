@@ -26,6 +26,7 @@ if (!isset($_SESSION['id'])) {
     <?php $questionario = $_SESSION['questionarios'][array_search($_GET['idQuestionario'], array_map(fn(Questionario $q) => $q->getId(), $_SESSION['questionarios']))];?>
     <?php $posicao = array_search($_GET['idTentativa'], array_map(fn($array) => $array['id'], $_SESSION['respostas']['tentativa_usuario']));?>
     <?php $tentativa = $_SESSION['respostas']['tentativa_usuario'][$posicao];?>
+    <?php $acertos = 0;?>
 
     <body class="container">
         <div class="container py-5">
@@ -61,14 +62,20 @@ if (!isset($_SESSION['id'])) {
                                         <input type="hidden" name="questao_<?=$questao->getId()?>" value="<?=$questao->getId()?>">
                                         
                                         <input class="form-check-input" type="radio" name="alternativa_<?=$questao->getId()?>" value="<?=$alternativa->getId()?>" id="alternativa_<?=$questao->getId()?>" <?= $resposta['resposta'] == $alternativa->getId() ? 'checked' : ''?> disabled>
+                                        <?php if($resposta['resposta'] == $alternativa->getId()) $acertos++;?>
                                         <label class="form-check-label" for="alternativa_<?=$questao->getId()?>"><?=$letras[$indice2]?>) <?=$alternativa->getDescricao()?></label>
+                                        
                                         <?=$alternativa->isRespostaCorreta() ? '<span class="text-success">✓</span>' : '<span class="text-danger">✕</span>'?>
                                     </div>
                                 <?php endforeach; ?>
                             </div>
                         <?php endforeach; ?>
                     </div>
-
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="alert alert-info"><?=$acertos?> acertos de <?=$questionario->getPontuacao()?></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
