@@ -40,7 +40,7 @@ if (!isset($_SESSION['id'])) {
                                 <span class="badge bg-primary"><?=$questionario->getPontuacao()?> pontos</span>
                             </div>
 
-                            <p class="text-muted"> Responda todas as questões abaixo.</p>
+                            <p class="text-muted">Resultado da tentativa</p>
                         </div>
                     </div>
 
@@ -57,12 +57,12 @@ if (!isset($_SESSION['id'])) {
                                 </div>
 
                                 <?php $letras = range('A', 'Z'); foreach($questao->getAlternativas() as $indice2 => $alternativa): $resposta = $_SESSION['respostas']["tentativa_questao_$posicao"][$indice1] ?>
-                                <?php var_dump($resposta['resposta'])?>
+
                                     <div class="form-check mb-2">
                                         <input type="hidden" name="questao_<?=$questao->getId()?>" value="<?=$questao->getId()?>">
                                         
                                         <input class="form-check-input" type="radio" name="alternativa_<?=$questao->getId()?>" value="<?=$alternativa->getId()?>" id="alternativa_<?=$questao->getId()?>" <?= $resposta['resposta'] == $alternativa->getId() ? 'checked' : ''?> disabled>
-                                        <?php if($resposta['resposta'] == $alternativa->getId()) $acertos++;?>
+                                        <?php if($resposta['resposta'] == $alternativa->getId() && $alternativa->isRespostaCorreta()) $acertos += $questao->getValorQuestao();?>
                                         <label class="form-check-label" for="alternativa_<?=$questao->getId()?>"><?=$letras[$indice2]?>) <?=$alternativa->getDescricao()?></label>
                                         
                                         <?=$alternativa->isRespostaCorreta() ? '<span class="text-success">✓</span>' : '<span class="text-danger">✕</span>'?>
