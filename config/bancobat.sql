@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 02/12/2026 às 05:39
+-- Tempo de geração: 07/12/2026 às 21:29
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -168,6 +168,24 @@ CREATE TABLE `tentativa_questao` (
   `resposta` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Despejando dados para a tabela `tentativa_questao`
+--
+
+INSERT INTO `tentativa_questao` (`id`, `id_questao`, `id_tentativa`, `resposta`) VALUES
+(19, 1, 22, 1),
+(20, 6, 22, 16),
+(21, 8, 22, 25),
+(22, 9, 22, 30),
+(23, 10, 22, 32),
+(24, 2, 22, 4),
+(25, 1, 23, 3),
+(26, 6, 23, 17),
+(27, 8, 23, 25),
+(28, 9, 23, 29),
+(29, 10, 23, 31),
+(30, 2, 23, 4);
+
 -- --------------------------------------------------------
 
 --
@@ -179,6 +197,14 @@ CREATE TABLE `tentativa_usuario` (
   `id_questionario` int(11) NOT NULL,
   `id_usuario` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `tentativa_usuario`
+--
+
+INSERT INTO `tentativa_usuario` (`id`, `id_questionario`, `id_usuario`) VALUES
+(22, 3, 7),
+(23, 3, 7);
 
 -- --------------------------------------------------------
 
@@ -304,13 +330,13 @@ ALTER TABLE `questionario_questao`
 -- AUTO_INCREMENT de tabela `tentativa_questao`
 --
 ALTER TABLE `tentativa_questao`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT de tabela `tentativa_usuario`
 --
 ALTER TABLE `tentativa_usuario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de tabela `usuario`
@@ -345,13 +371,13 @@ ALTER TABLE `questionario`
 --
 ALTER TABLE `questionario_questao`
   ADD CONSTRAINT `questionario_questao_ibfk_1` FOREIGN KEY (`id_questionario`) REFERENCES `questionario` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `questionario_questao_ibfk_2` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`) ON DELETE CASCADE; -- novo
+  ADD CONSTRAINT `questionario_questao_ibfk_2` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`);
 
 --
 -- Restrições para tabelas `tentativa_questao`
 --
 ALTER TABLE `tentativa_questao`
-  ADD CONSTRAINT `tentativa_questao_ibfk_1` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`) ON DELETE CASCADE, -- novo
+  ADD CONSTRAINT `tentativa_questao_ibfk_1` FOREIGN KEY (`id_questao`) REFERENCES `questao` (`id`),
   ADD CONSTRAINT `tentativa_questao_ibfk_2` FOREIGN KEY (`id_tentativa`) REFERENCES `tentativa_usuario` (`id`) ON DELETE CASCADE;
 
 --

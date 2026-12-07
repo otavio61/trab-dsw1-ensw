@@ -23,4 +23,4 @@ repositório na pasta 'htdocs', caso seja utilizado o XAMPP.
 
 Finalizado
 
-Data da ultima atualização: 06/12/2026
+Data da ultima atualização: 07/12/2026
